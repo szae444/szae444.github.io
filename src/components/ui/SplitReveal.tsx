@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 export default function SplitReveal({
   words,
@@ -33,21 +33,23 @@ export default function SplitReveal({
   return (
     <span className={className}>
       {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.1em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "110%" }}
-            {...revealProps}
-            transition={{
-              duration: 0.75,
-              delay: delay + i * stagger,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            {word}
-            {i < words.length - 1 ? joiner : ""}
-          </motion.span>
-        </span>
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+            <motion.span
+              className="inline-block"
+              initial={{ y: "110%" }}
+              {...revealProps}
+              transition={{
+                duration: 0.75,
+                delay: delay + i * stagger,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? joiner : ""}
+        </Fragment>
       ))}
     </span>
   );

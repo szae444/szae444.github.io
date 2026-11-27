@@ -1,115 +1,180 @@
 @import "tailwindcss";
 
+/* szae.dev system: ink / paper / gray, one signal color reserved for "live". */
 :root {
-  --color-ink: #0b0b0a;
-  --color-ink-2: #111009;
-  --color-surface: #151309;
-  --color-paper: #f4efe4;
-  --color-muted: #948d7e;
-  --color-muted-2: #5c564a;
-  --color-line: #262319;
-  --color-line-soft: #1a1810;
-  --color-signal: #e25a2b;
-  --color-signal-soft: #f2a582;
+  --bg: #0b0b0b;
+  --bg-2: #121211;
+  --fg: #f3f3f1;
+  --muted: #8e8e8c;
+  --faint: #4a4a48;
+  --line: #222221;
+  --line-2: #2e2e2c;
+  --signal: #ff4a2b;
+  --ok: #52d273;
+  --invert-bg: #f3f3f1;
+  --invert-fg: #0b0b0b;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f3f1;
+  --bg-2: #eaeae7;
+  --fg: #0b0b0b;
+  --muted: #6c6c6a;
+  --faint: #b4b4b0;
+  --line: #dcdcd8;
+  --line-2: #cfcfcb;
+  --signal: #e8361a;
+  --ok: #1f9d4a;
+  --invert-bg: #0b0b0b;
+  --invert-fg: #f3f3f1;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-ink: var(--color-ink);
-  --color-ink-2: var(--color-ink-2);
-  --color-surface: var(--color-surface);
-  --color-paper: var(--color-paper);
-  --color-muted: var(--color-muted);
-  --color-muted-2: var(--color-muted-2);
-  --color-line: var(--color-line);
-  --color-line-soft: var(--color-line-soft);
-  --color-signal: var(--color-signal);
-  --color-signal-soft: var(--color-signal-soft);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-fg: var(--invert-fg);
 
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-archivo);
+  --font-serif: var(--font-bodoni);
+  --font-mono: var(--font-martian);
 
-  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1.05s steps(1) infinite;
 
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
     to {
       transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
     }
   }
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
 }
 
 @media (pointer: fine) {
-  body,
-  a,
-  button {
+  .has-caret,
+  .has-caret a,
+  .has-caret button {
     cursor: none;
   }
 }
 
-/* Film-grain overlay for tactility on an otherwise flat surface */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 4px;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
+/* Mono label: the system voice of the site */
+.label {
+  font-family: var(--font-martian);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 90;
 }
-::-webkit-scrollbar-track {
-  background: var(--color-ink);
+
+.serif-i {
+  font-family: var(--font-bodoni);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--color-line);
-  border-radius: 999px;
-  border: 2px solid var(--color-ink);
+
+/* Echo name: the same word stacked at Archivo widths 62 → 125 */
+.echo {
+  font-family: var(--font-archivo);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.035em;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-muted-2);
+.echo-ghost {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--faint);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hairline grid paper behind the hero */
+.grid-paper {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+}
+
+/* Ruler ticks used on the frame rails */
+.ruler {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--line-2) 0 1px,
+    transparent 1px 24px
+  );
+}
+
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-u:hover,
+.link-u:focus-visible {
+  background-size: 100% 1px;
+}
+
+.mask-x {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
 .text-balance {
   text-wrap: balance;
 }
-
-.font-italic-display {
-  font-family: var(--font-display);
-  font-style: italic;
+.text-pretty {
+  text-wrap: pretty;
 }
 
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.link-underline:hover {
-  background-size: 100% 1px;
-}
-
-.mask-fade-x {
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

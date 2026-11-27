@@ -1,53 +1,75 @@
-import { profile, stats } from "@/data/content";
+import type { ReactNode } from "react";
+import { education, experience, toolkit } from "@/data/content";
 import Reveal from "@/components/ui/Reveal";
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Reveal>
+      <div className="grid grid-cols-1 gap-4 border-t border-line py-10 lg:grid-cols-12 lg:gap-10">
+        <span className="label text-faint lg:col-span-3">{label}</span>
+        <div className="lg:col-span-9">{children}</div>
+      </div>
+    </Reveal>
+  );
+}
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-line-soft py-24 sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-2">
-            <span className="font-mono text-xs uppercase tracking-widest text-signal">
-              01 / About
-            </span>
-          </Reveal>
+    <section id="about" className="border-b border-line py-24 sm:py-32">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
+        <Reveal className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <span className="label flex items-center gap-2 self-start text-fg lg:col-span-3 lg:pt-3">
+            <span className="h-1 w-1 rounded-full bg-signal" /> About
+          </span>
+          <p className="text-balance text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.08] tracking-[-0.025em] lg:col-span-9 [font-variation-settings:'wdth'_88]">
+            I learned to code <span className="serif-i">for fun</span>. Now I study AI engineering and build software for the people around me: classmates, clients, family, and every student applying for college.
+          </p>
+        </Reveal>
 
-          <div className="lg:col-span-8">
-            <Reveal>
-              <p className="text-balance font-display text-3xl font-normal leading-[1.15] text-paper sm:text-4xl lg:text-[2.75rem]">
-                <span className="float-left mr-2 font-display text-6xl leading-[0.75] text-signal sm:text-7xl">
-                  {profile.summary.charAt(0)}
-                </span>
-                {profile.summary.slice(1)}
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-8 max-w-md text-sm leading-relaxed text-muted">
-                Based in {profile.location}. I work closely with product and
-                design to turn ambiguous problems into systems that are
-                simple to reason about — and I sweat the details that make
-                software feel fast.
-              </p>
-            </Reveal>
+        <Row label="Story">
+          <div className="max-w-2xl space-y-4 text-pretty text-[17px] leading-relaxed text-muted">
+            <p>
+              I&apos;m Sebastian, a Filipino developer studying Artificial Intelligence Engineering at
+              National University. I&apos;m head engineer of <span className="text-fg">EskwelaGo</span>, a scholarship
+              and entrance-exam tracker for Filipino students, and I run{" "}
+              <span className="text-fg">szae.dev</span>, a one-person studio that writes websites from scratch.
+            </p>
+            <p>
+              The AI work I care about runs where the people are. Foreman and Tantiya both run their models on one
+              laptop, with no cloud bill and no signal needed, because the places that need help most usually have
+              neither.
+            </p>
           </div>
+        </Row>
 
-          <div className="lg:col-span-2">
-            <Reveal delay={0.15}>
-              <dl className="flex flex-col divide-y divide-line-soft border-t border-line-soft lg:border-t-0">
-                {stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col gap-1 py-4">
-                    <dt className="order-2 text-xs text-muted">
-                      {stat.label}
-                    </dt>
-                    <dd className="order-1 font-display text-3xl text-paper">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
+        <Row label="Experience">
+          <ul className="space-y-7">
+            {experience.map((e) => (
+              <li key={e.org}>
+                <div className="flex items-baseline gap-4">
+                  <span className="text-lg font-semibold">{e.org}</span>
+                  <span className="hidden h-px flex-1 translate-y-[-4px] bg-line sm:block" />
+                  <span className="label ml-auto shrink-0 text-faint sm:ml-0">{e.period}</span>
+                </div>
+                <p className="mt-0.5 text-fg/80">{e.role}</p>
+                <p className="mt-1 max-w-xl text-pretty text-[15px] leading-relaxed text-muted">{e.note}</p>
+              </li>
+            ))}
+          </ul>
+        </Row>
+
+        <Row label="Education">
+          <div className="flex items-baseline gap-4">
+            <span className="text-lg font-semibold">{education.school}</span>
+            <span className="hidden h-px flex-1 translate-y-[-4px] bg-line sm:block" />
+            <span className="label ml-auto shrink-0 text-faint sm:ml-0">{education.period}</span>
           </div>
-        </div>
+          <p className="mt-0.5 text-fg/80">{education.degree}</p>
+        </Row>
+
+        <Row label="Toolkit">
+          <p className="max-w-2xl text-pretty text-[17px] leading-relaxed text-muted">{toolkit}</p>
+        </Row>
       </div>
     </section>
   );

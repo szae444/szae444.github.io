@@ -1,46 +1,66 @@
-import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, Space_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Bodoni_Moda, Martian_Mono } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/effects/CustomCursor";
-import ScrollProgress from "@/components/effects/ScrollProgress";
+import Caret from "@/components/effects/Caret";
+import Frame from "@/components/effects/Frame";
 
-const fraunces = Fraunces({
-  variable: "--font-display",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
+  axes: ["wdth"],
 });
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-sans",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
+  style: ["italic"],
+  axes: ["opsz"],
 });
 
-const spaceMono = Space_Mono({
-  variable: "--font-mono",
+const martian = Martian_Mono({
+  variable: "--font-martian",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
-  title: "Sebastian Lazarte — AI Software Engineer",
+  metadataBase: new URL("https://szae444.github.io"),
+  title: "Sebastian Lazarte — AI engineer, Philippines",
   description:
-    "Sebastian Lazarte is an AI software engineer building intelligent products — from LLM-powered systems to the infrastructure that scales them.",
+    "Sebastian Lazarte builds AI products that run where people are: EskwelaGo, Foreman and Tantiya. AI engineering student at National University, founder of szae.dev.",
+  openGraph: {
+    title: "Sebastian Lazarte — AI engineer, Philippines",
+    description: "Head engineer of EskwelaGo. Local-first AI builds: Foreman, Tantiya. Founder of szae.dev.",
+    url: "https://szae444.github.io",
+    images: ["/work/eskwelago.jpg"],
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0b0b0b",
+};
+
+// Runs before paint so a saved light theme never flashes dark.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrumentSans.variable} ${spaceMono.variable}`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${archivo.variable} ${bodoni.variable} ${martian.variable}`}
     >
-      <body className="bg-ink text-paper font-sans antialiased selection:bg-signal/25 selection:text-paper">
-        <CustomCursor />
-        <ScrollProgress />
+      <head>
+        <script
+          type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
+      </head>
+      <body className="font-sans antialiased">
+        <Caret />
+        <Frame />
         {children}
       </body>
     </html>

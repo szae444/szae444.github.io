@@ -4,79 +4,84 @@ import { useState } from "react";
 import { profile } from "@/data/content";
 import Reveal from "@/components/ui/Reveal";
 import SplitReveal from "@/components/ui/SplitReveal";
-import Magnetic from "@/components/ui/Magnetic";
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor">
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.833.092-.647.35-1.088.636-1.339-2.221-.253-4.556-1.113-4.556-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-    </svg>
-  );
-}
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = async () => {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // clipboard unavailable — the visible email text is enough of a fallback
+      window.location.href = `mailto:${profile.email}`;
     }
   };
 
+  const channels = [
+    { name: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { name: "GitHub", value: "github.com/szae444", href: profile.github },
+    { name: "Studio", value: `${profile.studio.name} · ${profile.studio.note}`, href: "#index" },
+  ];
+
   return (
-    <section id="contact" className="border-b border-line-soft py-24 sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+    <section id="contact" className="relative overflow-hidden bg-invert-bg py-24 text-invert-fg sm:py-32">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
         <Reveal>
-          <span className="font-mono text-xs uppercase tracking-widest text-signal">
-            05 / Contact
+          <span className="label flex items-center gap-2">
+            <span className="h-1 w-1 rounded-full bg-signal" /> Contact
           </span>
         </Reveal>
 
-        <h2 className="mt-6 text-balance font-display text-5xl font-normal leading-[1.05] text-paper sm:text-7xl lg:text-8xl">
+        <h2 className="mt-8 text-[clamp(3rem,10.5vw,10rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.035em] [font-variation-settings:'wdth'_70]">
           <SplitReveal words={["Let's", "build"]} />
           <br />
           <SplitReveal
             words={[
-              "something",
-              <span key="worth" className="italic text-signal">
-                worth
+              <span key="a" className="serif-i normal-case tracking-[-0.02em]">
+                something
               </span>,
-              <span key="shipping" className="italic text-signal">
-                shipping.
-              </span>,
+              "useful.",
             ]}
-            delay={0.2}
+            delay={0.15}
           />
         </h2>
 
-        <Reveal delay={0.5} className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <Magnetic strength={0.25}>
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="max-w-md text-pretty text-lg leading-relaxed opacity-70">
+              Hiring for an internship, need a site written from scratch, or building something with local AI? Tell me
+              about it. I reply within a day.
+            </p>
             <button
-              onClick={copyEmail}
-              className="link-underline font-display text-2xl text-paper sm:text-3xl"
+              onClick={copy}
+              className="label mt-8 inline-flex items-center gap-3 rounded-full bg-invert-fg px-5 py-3 text-invert-bg transition-opacity hover:opacity-85"
             >
-              {profile.email}
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+              {copied ? "Copied to clipboard ✓" : "Copy my email"}
             </button>
-          </Magnetic>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-2">
-            {copied ? "copied ✓" : "click to copy"}
-          </span>
-        </Reveal>
+          </Reveal>
 
-        <Reveal delay={0.22} className="mt-16 flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-muted">
-          <a
-            href={profile.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 transition-colors hover:text-paper"
-          >
-            <GithubIcon className="h-4 w-4" /> GitHub
-          </a>
-        </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <ul className="border-t border-current/15">
+              {channels.map((c) => (
+                <li key={c.name}>
+                  <a
+                    href={c.href}
+                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-baseline justify-between gap-6 border-b border-current/15 py-5"
+                  >
+                    <span className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{c.name}</span>
+                    <span className="label flex min-w-0 items-center gap-3 normal-case tracking-normal opacity-60 transition-opacity group-hover:opacity-100">
+                      <span className="truncate">{c.value}</span>
+                      <span>↗</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,170 +1,231 @@
-// Single source of truth for site content.
-// Everything marked "placeholder" below is invented sample content —
-// swap it for your real details before publishing.
+// Single source of truth for site content. Every number here is real and
+// traceable to a project README, eval file or live deployment.
 
 export const profile = {
   name: "Sebastian Lazarte",
-  role: "AI Software Engineer",
-  location: "Remote / Open to relocation",
-  timeZone: "America/Los_Angeles",
-  tagline:
-    "I design and ship intelligent systems — from LLM-powered products to the infrastructure that scales them.",
-  summary:
-    "I'm a software engineer who specializes in applied AI: retrieval-augmented systems, agentic workflows, and the full-stack products they live in. I care about shipping things that are fast, reliable, and quietly well-engineered — no unnecessary complexity, no demos that fall apart in production.",
+  first: "Sebastian",
+  last: "Lazarte",
+  role: "AI engineer & product builder",
+  location: "Philippines",
+  timeZone: "Asia/Manila",
   email: "etrazalsebastian@gmail.com",
-  resumeUrl: "#",
-  social: {
-    github: "https://github.com/szae444",
-  },
-  availability: "Available for select freelance & full-time roles",
+  github: "https://github.com/szae444",
+  studio: { name: "szae.dev", note: "websites, written from scratch" },
+  availability: "Open to internships, freelance & early-stage teams",
 };
 
-export const stats = [
-  { label: "Years of experience", value: "6+" },
-  { label: "Products shipped", value: "40+" },
-  { label: "AI systems in production", value: "12" },
-  { label: "Engineers mentored", value: "20+" },
+export const status = [
+  { key: "now", value: "shipping EskwelaGo" },
+  { key: "school", value: "BS AI Engineering · NU" },
+  { key: "models", value: "gemma · ollama · llama.cpp" },
+  { key: "studio", value: "szae.dev · booking" },
+  { key: "reply", value: "< 24h" },
 ];
 
-export const skillGroups = [
-  {
-    title: "Languages",
-    items: ["Python", "TypeScript", "Go", "Rust", "SQL"],
-  },
-  {
-    title: "AI / ML",
-    items: [
-      "PyTorch",
-      "LangChain",
-      "LLM Fine-tuning",
-      "RAG Pipelines",
-      "Vector Databases",
-      "Agentic Workflows",
-    ],
-  },
-  {
-    title: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
-  },
-  {
-    title: "Backend & Infra",
-    items: ["Node.js", "FastAPI", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
-  },
-  {
-    title: "Cloud & DevOps",
-    items: ["AWS", "GCP", "Terraform", "CI/CD"],
-  },
-  {
-    title: "Tooling",
-    items: ["Git", "Figma", "Linear", "Notion"],
-  },
+export const stats = [
+  { value: "17003", label: "schools indexed", note: "EskwelaGo · every CHED college + DepEd senior high" },
+  { value: "12/12", label: "faults diagnosed", note: "Foreman · Gemma 4 on a Ryzen CPU, no GPU" },
+  { value: "89%", label: "damage triage", note: "Tantiya · damaged vs. not, fully offline" },
+  { value: "100", label: "lighthouse", note: "EskwelaGo · 6 routes, production build" },
+  { value: "3", label: "hackathon builds", note: "2026 · eGovPH, AMD, AppBuildersPH" },
 ];
 
 export type Project = {
   slug: string;
   name: string;
   year: string;
-  category: string;
-  description: string;
-  stack: string[];
-  highlights: string[];
+  kind: string;
+  role: string;
+  url?: string;
+  urlLabel?: string;
+  code?: string;
   image: string;
   imageAlt: string;
-  featured?: boolean;
-  links: { demo?: string; code?: string };
+  oneLiner: string;
+  problem: string;
+  built: string;
+  result: string;
+  stack: string[];
 };
 
-export const projects: Project[] = [
+export const work: Project[] = [
+  {
+    slug: "eskwelago",
+    name: "EskwelaGo",
+    year: "2026",
+    kind: "Product · EdTech",
+    role: "Head engineer",
+    url: "https://eskwelago.vercel.app",
+    urlLabel: "eskwelago.vercel.app",
+    image: "/work/eskwelago.jpg",
+    imageAlt: "EskwelaGo home screen with upcoming entrance exam deadlines",
+    oneLiner: "Every Philippine scholarship, entrance exam and school in one place.",
+    problem:
+      "Filipino students track scholarship and college-exam deadlines across dozens of school sites and Facebook pages, and miss them.",
+    built:
+      "A Turborepo monorepo on Next.js 16 and Firestore: deadline calendar, checklists, a school directory built from CHED and DepEd records, an admin panel, and Bob AI, an assistant that falls back from OpenRouter to Gemini to a local Ollama model.",
+    result:
+      "Live with 2,254 colleges and 14,749 senior high schools across all 18 regions. Lighthouse 100 on six routes, 600+ unit tests and 32 end-to-end tests on main.",
+    stack: ["Next.js 16", "TypeScript", "Firestore", "Turborepo", "Vercel", "Ollama"],
+  },
+  {
+    slug: "foreman",
+    name: "Foreman",
+    year: "2026",
+    kind: "AI · Hackathon",
+    role: "AMD Developer Hackathon ACT III",
+    url: "https://szae444.github.io/foreman-amd-hackathon/",
+    urlLabel: "live replay",
+    code: "https://github.com/szae444/foreman-amd-hackathon",
+    image: "/work/foreman.jpg",
+    imageAlt: "Foreman inspection UI: anomaly heatmap on a metal nut beside live press-sensor charts",
+    oneLiner: "PatchCore finds the defect, Gemma 4 explains it, the manual says how to fix it.",
+    problem:
+      "On a press line, a camera alarm alone doesn't tell an operator why a part failed or what to do next.",
+    built:
+      "PatchCore anomaly detection (AUROC 0.9956 on MVTec metal_nut) plus simulated press sensors, a BM25 search over the machine manual, and a Gemma 4 vision model that writes a cited diagnosis a supervisor approves or rejects. FastAPI with a live SSE dashboard.",
+    result:
+      "Both models run CPU-only on an AMD Ryzen laptop. The live eval diagnosed 12 of 12 injected faults with correct citations, at a median 2.8 minutes per diagnosis.",
+    stack: ["PyTorch", "Gemma 4", "llama.cpp", "FastAPI", "SSE"],
+  },
+  {
+    slug: "tantiya",
+    name: "Tantiya",
+    year: "2026",
+    kind: "AI · Hackathon",
+    role: "Team build · AppBuildersPH Local AI",
+    code: "https://github.com/szae444/tantiya",
+    image: "/work/tantiya.jpg",
+    imageAlt: "Tantiya triage board sorting typhoon photos into DSWD damage categories",
+    oneLiner: "Offline AI damage triage for the days after a typhoon.",
+    problem:
+      "After a typhoon, social-welfare officers sort damaged houses for DSWD shelter aid exactly when cell networks are down.",
+    built:
+      "A local web app: a vision model on the laptop suggests a DSWD damage category per photo, an officer confirms every call, and on-device embeddings catch duplicate families (\"Villanueba\" vs \"Villanueva\").",
+    result:
+      "89% damaged-vs-not agreement on a 37-photo test set at about 7 seconds a photo. The end-to-end test fails if a single request leaves the machine.",
+    stack: ["Ollama", "gemma3:4b", "Node", "SQLite", "Vite"],
+  },
   {
     slug: "uno-headwear",
     name: "Uno Headwear",
     year: "2026",
-    category: "E-commerce — streetwear caps",
-    description:
-      "A live e-commerce storefront for a streetwear headwear brand, built and maintained with a collaborator — full product catalog, cart, and checkout, backed by a Firebase admin panel for inventory and order tracking.",
-    stack: ["React", "Vite", "Firebase", "Tailwind CSS"],
-    highlights: [
-      "Meta Pixel conversion tracking (ViewContent, AddToCart, Purchase)",
-      "Native pinch-to-zoom product image viewer",
-      "Admin panel with live inventory search and Firestore stats",
-      "WebP image pipeline and bundle-size pass for faster loads",
-    ],
-    image: "/projects/uno-headwear-hero.jpg",
+    kind: "Client · E-commerce",
+    role: "Built & maintained with a collaborator",
+    url: "https://unoheadwear.com",
+    urlLabel: "unoheadwear.com",
+    image: "/work/uno.jpg",
     imageAlt: "Uno Headwear storefront homepage",
-    featured: true,
-    links: { demo: "https://unoheadwear.com" },
-  },
-  {
-    slug: "brym-and-co",
-    name: "BRYM & CO.",
-    year: "2026",
-    category: "E-commerce — cap brand",
-    description:
-      "A from-scratch storefront for a cap brand — shop, cart, checkout, wishlist, and lookbook, built solo with an editorial, premium-first design system.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    highlights: [
-      "Full shop, cart, checkout & wishlist flow",
-      "Custom editorial design system with a bespoke cursor",
-      "Lookbook, FAQ, size guide, and shipping/returns pages",
-    ],
-    image: "/projects/brym-co-hero.jpg",
-    imageAlt: "BRYM & CO. storefront homepage",
-    links: {},
+    oneLiner: "A live storefront for a streetwear cap brand.",
+    problem: "A growing cap brand needed a store it could run itself, with numbers it could trust.",
+    built:
+      "Catalog, cart and checkout on React and Firebase, an admin panel with live inventory search and order stats, a pinch-to-zoom product viewer, and a WebP image pipeline.",
+    result:
+      "Live, with Meta Pixel tracking ViewContent, AddToCart and Purchase for the brand's ads.",
+    stack: ["React", "Vite", "Firebase", "Tailwind"],
   },
   {
     slug: "studypal",
     name: "StudyPal",
     year: "2026",
-    category: "AI study assistant",
-    description:
-      "An AI-powered study assistant — upload notes in almost any format and generate explanations, flashcards, and quizzes, backed by a planner and a personal library.",
-    stack: ["React", "Vite", "Firebase", "Gemini API"],
-    highlights: [
-      "Upload text, PDF, Word, CSV, or image notes",
-      "AI-generated reviewers, quizzes & flashcards",
-      "Study planner and personal library dashboard",
-    ],
-    image: "/projects/studypal-dashboard.jpg",
+    kind: "AI · Study tool",
+    role: "Solo build",
+    url: "https://studypal-6ad75.web.app",
+    urlLabel: "studypal-6ad75.web.app",
+    code: "https://github.com/szae444/StudyPal",
+    image: "/work/studypal.jpg",
     imageAlt: "StudyPal dashboard",
-    links: { demo: "https://studypal-6ad75.web.app", code: "https://github.com/szae444/StudyPal" },
+    oneLiner: "Upload your notes, get reviewers, quizzes and flashcards.",
+    problem: "Turning a semester of mixed notes into something you can actually review takes longer than studying.",
+    built:
+      "Uploads text, PDF, Word, CSV or image notes and uses the Gemini API to generate explanations, quizzes and flashcards, with a planner and a personal library.",
+    result: "Live on Firebase Hosting, open source on GitHub.",
+    stack: ["React", "Vite", "Firebase", "Gemini API"],
   },
 ];
 
-export type ExperienceItem = {
-  role: string;
-  org: string;
-  period: string;
-  description: string;
-  highlights: string[];
+export type SideItem = {
+  name: string;
+  kind: string;
+  year: string;
+  note: string;
+  url?: string;
+  image?: string;
 };
 
-export const experience: ExperienceItem[] = [
+export const sideWork: SideItem[] = [
   {
-    role: "Freelance AI / Software Engineer",
-    org: "Self-employed",
-    period: "2021 — Present",
-    description:
-      "Independent engineer partnering with brands and early-stage teams to design, build, and ship production web and AI products end to end — from first commit to live deployment.",
-    highlights: [
-      "Built and help maintain Uno Headwear, a live e-commerce store with a Firebase backend and Meta Pixel conversion tracking",
-      "Designed and shipped the BRYM & CO. storefront solo, including its custom editorial design system",
-      "Built StudyPal, an AI study assistant using the Gemini API for generated flashcards, quizzes, and reviewers",
-      "Delivered custom web apps and internal tools for small businesses and early-stage startups",
-      "Advised clients on AI integration — from prompt design to production-ready RAG pipelines",
-    ],
+    name: "Attitude Design Studio",
+    kind: "Client site",
+    year: "2026",
+    note: "One-page site for a Philippine creative agency. Astro, GSAP, a 42-logo client marquee and a pinned horizontal project gallery.",
+    url: "https://attitudedesignstudio.org",
+    image: "/work/attitude.jpg",
+  },
+  {
+    name: "BRYM & CO.",
+    kind: "Client storefront",
+    year: "2026",
+    note: "Shop, cart, wishlist and lookbook for a cap brand, built solo on Next.js with an editorial design system.",
+    image: "/work/brym.jpg",
+  },
+  {
+    name: "Cooklub",
+    kind: "In progress",
+    year: "2026",
+    note: "Storefront and back office for a home cookie shop: orders, inventory, recipes, a batch planner and an optional local AI helper.",
+  },
+  {
+    name: "Interactive reviewers",
+    kind: "For classmates",
+    year: "2026",
+    note: "Exam reviewers with lessons, solved exercises, a matrix lab and flashcards, for Discrete Structures, Differential Equations and Statics.",
+    url: "https://szae444.github.io/sagot-ni-seb-sa-ds2-haha/",
+  },
+  {
+    name: "szae.dev surprise sites",
+    kind: "Studio",
+    year: "2026",
+    note: "Birthday and anniversary websites: a magazine-style issue for my dad, a night carnival with mini-games for my mom, an editable scrapbook flipbook.",
+    url: "https://szae444.github.io/happy-birthday-mommy/",
+  },
+];
+
+export const experience = [
+  {
+    period: "2026 — now",
+    org: "EskwelaGo",
+    role: "Head engineer",
+    note: "Lead the codebase and reviews for a two-person team; ship data pipelines, the admin panel and production deploys.",
+  },
+  {
+    period: "2026 — now",
+    org: "szae.dev",
+    role: "Founder, designer & developer",
+    note: "A one-person web studio: client storefronts, agency sites, portfolios and surprise websites, written from scratch.",
+  },
+  {
+    period: "2026",
+    org: "Hackathons",
+    role: "Builder",
+    note: "eGovPH Hackathon (eAgapay), AMD Developer Hackathon ACT III (Foreman), AppBuildersPH Local AI (Tantiya).",
   },
 ];
 
 export const education = {
-  degree: "B.S. in Artificial Intelligence Engineering",
+  degree: "BS Artificial Intelligence Engineering",
   school: "National University, Philippines",
-  period: "2025 — Present",
+  period: "2025 — now",
 };
 
-export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+export const toolkit =
+  "Mostly TypeScript and Python. Next.js, React, Firebase, Prisma, FastAPI, PyTorch, and local models through Ollama and llama.cpp.";
+
+export const siteStack = ["Next.js 16", "React 19", "Tailwind 4", "Motion", "Archivo", "Bodoni Moda", "Martian Mono", "GitHub Pages"];
+
+export const nav = [
   { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
+  { label: "Index", href: "#index" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
