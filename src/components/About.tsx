@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { education, experience, toolkit } from "@/data/content";
 import Reveal from "@/components/ui/Reveal";
+import Portrait from "@/components/about/Portrait";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -27,7 +28,8 @@ export default function About() {
         </Reveal>
 
         <Row label="Story">
-          <div className="max-w-2xl space-y-4 text-pretty text-[17px] leading-relaxed text-muted">
+          <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+          <div className="order-2 max-w-2xl space-y-4 text-pretty text-[17px] leading-relaxed text-muted md:order-1">
             <p>
               I&apos;m Sebastian, a Filipino developer studying Artificial Intelligence Engineering at
               National University. I&apos;m head engineer of <span className="text-fg">EskwelaGo</span>, a scholarship
@@ -39,6 +41,10 @@ export default function About() {
               laptop, with no cloud bill and no signal needed, because the places that need help most usually have
               neither.
             </p>
+          </div>
+          <div className="order-1 md:order-2 md:pr-4">
+            <Portrait />
+          </div>
           </div>
         </Row>
 
