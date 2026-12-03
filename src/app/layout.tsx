@@ -52,6 +52,8 @@ export const metadata: Metadata = {
     "National University",
   ],
   robots: { index: true, follow: true },
+  // Google Search Console ownership (etrazalsebastian@gmail.com). Keep this.
+  verification: { google: "6iTXOqKTy41NsFhq9LBLxgSL2Cu6b2_pZm9RSRlIMnc" },
 };
 
 export const viewport: Viewport = {
