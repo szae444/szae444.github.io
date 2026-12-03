@@ -3,6 +3,7 @@ import { Archivo, Bodoni_Moda, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import Caret from "@/components/effects/Caret";
 import Frame from "@/components/effects/Frame";
+import { siteJsonLd } from "@/data/jsonld";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -33,7 +34,24 @@ export const metadata: Metadata = {
     description: "Head engineer of EskwelaGo. Local-first AI builds: Foreman, Tantiya. Founder of szae.dev.",
     url: "https://szae444.github.io",
     images: ["/work/eskwelago.jpg"],
+    type: "profile",
+    firstName: "Sebastian",
+    lastName: "Lazarte",
+    siteName: "Sebastian Lazarte",
   },
+  alternates: { canonical: "/" },
+  authors: [{ name: "Sebastian Lazarte", url: "https://szae444.github.io" }],
+  creator: "Sebastian Lazarte",
+  keywords: [
+    "Sebastian Lazarte",
+    "AI engineer Philippines",
+    "EskwelaGo",
+    "Foreman",
+    "Tantiya",
+    "szae.dev",
+    "National University",
+  ],
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -59,6 +77,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }}
+        />
         <Caret />
         <Frame />
         {children}

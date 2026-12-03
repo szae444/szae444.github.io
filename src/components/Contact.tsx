@@ -21,6 +21,7 @@ export default function Contact() {
   const channels = [
     { name: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { name: "GitHub", value: "github.com/szae444", href: profile.github },
+    { name: "LinkedIn", value: "in/sebastian-lazarte", href: profile.linkedin },
     { name: "Studio", value: `${profile.studio.name} · ${profile.studio.note}`, href: "#index" },
   ];
 

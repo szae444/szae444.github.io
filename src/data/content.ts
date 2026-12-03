@@ -10,6 +10,7 @@ export const profile = {
   timeZone: "Asia/Manila",
   email: "etrazalsebastian@gmail.com",
   github: "https://github.com/szae444",
+  linkedin: "https://www.linkedin.com/in/sebastian-lazarte-32836b326",
   studio: { name: "szae.dev", note: "websites, written from scratch" },
   availability: "Open to internships, freelance & early-stage teams",
 };
