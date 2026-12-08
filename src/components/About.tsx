@@ -41,6 +41,11 @@ export default function About() {
               laptop, with no cloud bill and no signal needed, because the places that need help most usually have
               neither.
             </p>
+            <p>
+              The same idea shapes my own apps. <span className="text-fg">800k</span> keeps your money data on your
+              phone, and <span className="text-fg">Archive</span> develops every photo on the device and never uploads
+              one.
+            </p>
           </div>
           <div className="order-1 md:order-2 md:pr-4">
             <Portrait />

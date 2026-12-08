@@ -16,7 +16,7 @@ export const profile = {
 };
 
 export const status = [
-  { key: "now", value: "shipping EskwelaGo" },
+  { key: "now", value: "shipping 800k & Archive" },
   { key: "school", value: "BS AI Engineering · NU" },
   { key: "models", value: "gemma · ollama · llama.cpp" },
   { key: "studio", value: "szae.dev · booking" },
@@ -28,7 +28,7 @@ export const stats = [
   { value: "12/12", label: "faults diagnosed", note: "Foreman · Gemma 4 on a Ryzen CPU, no GPU" },
   { value: "89%", label: "damage triage", note: "Tantiya · damaged vs. not, fully offline" },
   { value: "100", label: "lighthouse", note: "EskwelaGo · 6 routes, production build" },
-  { value: "3", label: "hackathon builds", note: "2026 · eGovPH, AMD, AppBuildersPH" },
+  { value: "17", label: "film cameras", note: "Archive · one hand-written WebGL2 engine, 0 uploads" },
 ];
 
 export type Project = {
@@ -68,6 +68,44 @@ export const work: Project[] = [
     result:
       "Live with 2,254 colleges and 14,749 senior high schools across all 18 regions. Lighthouse 100 on six routes, 600+ unit tests and 32 end-to-end tests on main.",
     stack: ["Next.js 16", "TypeScript", "Firestore", "Turborepo", "Vercel", "Ollama"],
+  },
+  {
+    slug: "800k",
+    name: "800k",
+    year: "2026",
+    kind: "Product · Personal finance",
+    role: "Solo build",
+    url: "https://app-800k.web.app",
+    urlLabel: "app-800k.web.app",
+    image: "/work/800k.jpg",
+    imageAlt: "800k budget, Otso Coach chat and subscriptions screens",
+    oneLiner: "A peso budget tracker that lives on your phone and works offline.",
+    problem:
+      "Budget apps want your bank login and an internet connection. Most Filipino students just want to know where their allowance went.",
+    built:
+      "An installable, offline-first PWA on Next.js 16: local-first storage in IndexedDB (Dexie) with optional Firestore sync, budgets, goals, bills and subscriptions, and Otso Coach, a chat that answers money questions in English or Taglish from a deterministic query parser, with an opt-in on-device LLM (WebLLM) for open-ended chat.",
+    result:
+      "Live on Firebase Hosting. Money data stays on the phone unless you turn sync on, and Coach answers 58 of 60 test questions exactly without calling any server.",
+    stack: ["Next.js 16", "TypeScript", "Dexie", "Firestore", "WebLLM", "PWA"],
+  },
+  {
+    slug: "archive",
+    name: "Archive",
+    year: "2026",
+    kind: "Product · Camera app",
+    role: "Solo build",
+    url: "https://archive-film-cam.web.app",
+    urlLabel: "archive-film-cam.web.app",
+    image: "/work/archive.jpg",
+    imageAlt: "Archive landing page, camera screen and live film preview",
+    oneLiner: "Turns your phone into a film, digicam or instant camera.",
+    problem:
+      "Retro camera apps upload your photos, sit behind a subscription, or both. People wanted the look without giving up the pictures.",
+    built:
+      "A home-screen PWA with a hand-written WebGL2 film engine: 17 camera looks with grain, halation, light leaks, dust, instant-film frames and date stamps, developed live in the viewfinder. Photos stay in IndexedDB until you choose to save them; Firebase only syncs settings.",
+    result:
+      "Live and free on iPhone and Android. Zero photos ever leave the phone, and a demo mode lets you try every camera with sample photos.",
+    stack: ["React 19", "TypeScript", "WebGL2", "Vite", "Zustand", "Firebase"],
   },
   {
     slug: "foreman",
@@ -172,9 +210,10 @@ export const sideWork: SideItem[] = [
   },
   {
     name: "Cooklub",
-    kind: "In progress",
+    kind: "Client storefront",
     year: "2026",
-    note: "Storefront and back office for a home cookie shop: orders, inventory, recipes, a batch planner and an optional local AI helper.",
+    note: "Storefront and back office for a home cookie shop: orders, inventory, recipes, a batch planner and an optional local AI helper. Next.js, Prisma and SQLite.",
+    url: "https://szae444.github.io/cooklub-demo/",
   },
   {
     name: "Interactive reviewers",
@@ -187,7 +226,7 @@ export const sideWork: SideItem[] = [
     name: "szae.dev surprise sites",
     kind: "Studio",
     year: "2026",
-    note: "Birthday and anniversary websites: a magazine-style issue for my dad, a night carnival with mini-games for my mom, an editable scrapbook flipbook.",
+    note: "Birthday and anniversary websites: a magazine-style issue for my dad, a night carnival with mini-games for my mom, an editable scrapbook flipbook, a 3D Three.js lily bouquet.",
     url: "https://szae444.github.io/happy-birthday-mommy/",
   },
 ];
@@ -220,7 +259,7 @@ export const education = {
 };
 
 export const toolkit =
-  "Mostly TypeScript and Python. Next.js, React, Firebase, Prisma, FastAPI, PyTorch, and local models through Ollama and llama.cpp.";
+  "Mostly TypeScript and Python. Next.js, React, Firebase, Prisma, FastAPI, PyTorch, WebGL, and local models through Ollama, llama.cpp and WebLLM.";
 
 export const siteStack = ["Next.js 16", "React 19", "Tailwind 4", "Motion", "Archivo", "Bodoni Moda", "Martian Mono", "GitHub Pages"];
 

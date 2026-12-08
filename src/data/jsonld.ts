@@ -17,7 +17,7 @@ export function siteJsonLd() {
     image: `${SITE}/work/sebastian.jpg`,
     jobTitle: "AI Engineer",
     description:
-      "Sebastian Lazarte is an AI engineer and product builder from the Philippines. He is the head engineer of EskwelaGo, built Foreman and Tantiya, studies BS Artificial Intelligence Engineering at National University, and founded the web studio szae.dev.",
+      "Sebastian Lazarte is an AI engineer and product builder from the Philippines. He is the head engineer of EskwelaGo, built the 800k budget app, the Archive film camera, Foreman and Tantiya, studies BS Artificial Intelligence Engineering at National University, and founded the web studio szae.dev.",
     nationality: { "@type": "Country", name: "Philippines" },
     homeLocation: { "@type": "Place", name: "Philippines" },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
@@ -35,6 +35,8 @@ export function siteJsonLd() {
       "TypeScript",
       "Python",
       "Firebase",
+      "WebGL",
+      "Progressive web apps",
       "Web design",
     ],
     sameAs: [profile.github, profile.linkedin],

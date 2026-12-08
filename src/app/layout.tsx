@@ -28,10 +28,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://szae444.github.io"),
   title: "Sebastian Lazarte — AI engineer, Philippines",
   description:
-    "Sebastian Lazarte builds AI products that run where people are: EskwelaGo, Foreman and Tantiya. AI engineering student at National University, founder of szae.dev.",
+    "Sebastian Lazarte builds AI products that run where people are: EskwelaGo, 800k, Archive, Foreman and Tantiya. AI engineering student at National University, founder of szae.dev.",
   openGraph: {
     title: "Sebastian Lazarte — AI engineer, Philippines",
-    description: "Head engineer of EskwelaGo. Local-first AI builds: Foreman, Tantiya. Founder of szae.dev.",
+    description: "Head engineer of EskwelaGo. Local-first builds: 800k, Archive, Foreman, Tantiya. Founder of szae.dev.",
     url: "https://szae444.github.io",
     images: ["/work/eskwelago.jpg"],
     type: "profile",
