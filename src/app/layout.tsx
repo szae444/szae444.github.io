@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { Source_Serif_4 } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel/square";
 import "./globals.css";
 import { siteJsonLd } from "@/data/jsonld";
+import ThemeNav from "@/components/minimal/ThemeNav";
+import { profile } from "@/data/content";
 
 const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], display: "swap" });
 
@@ -62,12 +65,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }}
         />
+        <a className="skip-link" href="#main">Skip to content</a>
+        <ThemeNav />
         {children}
+        <footer className="site-footer"><span>© {new Date().getFullYear()} {profile.name}</span><span>Built in the Philippines.</span><Link href="/#top">Back to top ↑</Link></footer>
       </body>
     </html>
   );

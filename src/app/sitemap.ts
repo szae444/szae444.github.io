@@ -12,5 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${SITE}/work/sebastian.jpg`],
     },
+    ...["projects", "experience", "stack"].map((path) => ({
+      url: `${SITE}/${path}/`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }

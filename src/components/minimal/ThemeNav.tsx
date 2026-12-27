@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { profile } from "@/data/content";
 
-const links = [{ label: "Projects", href: "#projects" }, { label: "More work", href: "#more" }, { label: "About", href: "#about" }, { label: "Contact", href: "#contact" }];
-type Theme = "light" | "dark" | "system";
+type Theme = "system" | "light" | "dark";
+const pages = [{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: "Experience", href: "/experience" }, { label: "Stack", href: "/stack" }];
+const sections = [{ label: "About", href: "/#about" }, { label: "Contact", href: "/#contact" }];
 
 export default function ThemeNav() {
+  const pathname = usePathname();
   const [theme, setTheme] = useState<Theme>("system");
   const [open, setOpen] = useState(false);
 
@@ -19,19 +24,20 @@ export default function ThemeNav() {
     return () => window.clearTimeout(id);
   }, []);
 
-  const changeTheme = () => {
-    const next: Theme = theme === "system" ? "light" : theme === "light" ? "dark" : "system";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    try { if (next === "system") localStorage.removeItem("theme"); else localStorage.setItem("theme", next); } catch {}
+  const setChoice = (choice: Theme) => {
+    setTheme(choice);
+    document.documentElement.setAttribute("data-theme", choice);
+    try { if (choice === "system") localStorage.removeItem("theme"); else localStorage.setItem("theme", choice); } catch {}
   };
 
-  return (
-    <header className="site-nav">
-      <div className="nav-inner"><a className="brand" href="#top" onClick={() => setOpen(false)}><span>szae<span className="brand-dot">.</span></span><span className="brand-name">Sebastian Lazarte</span></a>
-        <nav className={open ? "nav-links is-open" : "nav-links"} aria-label="Main navigation" id="main-nav">{links.map((link, index) => <a key={link.href} href={link.href} onClick={() => setOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span>{link.label}</a>)}</nav>
-        <div className="nav-actions"><button className="theme-button" onClick={changeTheme} aria-label={`Theme: ${theme}. Switch theme`}>◐ <span>{theme}</span></button><button className="menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close menu" : "Open menu"}>{open ? "Close" : "Menu"}</button></div>
-      </div>
-    </header>
-  );
+  return <header className="site-nav"><div className="nav-inner">
+    <Link className="brand" href="/" onClick={() => setOpen(false)}><span>szae<span className="brand-dot">.</span></span><span className="brand-name">Sebastian Lazarte</span></Link>
+    <nav className={open ? "nav-links is-open" : "nav-links"} aria-label="Main navigation" id="main-nav">
+      <div className="nav-group">{pages.map((item, index) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</Link>)}</div>
+      <div className="nav-group">{sections.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}<span className="nav-arrow">↗</span></Link>)}</div>
+      <div className="mobile-theme-choices" role="group" aria-label="Color theme">{(["system", "light", "dark"] as Theme[]).map((choice) => <button key={choice} aria-pressed={theme === choice} onClick={() => setChoice(choice)}>{choice}</button>)}</div>
+    </nav>
+    <div className="nav-actions"><div className="theme-choices" role="group" aria-label="Color theme">{(["system", "light", "dark"] as Theme[]).map((choice) => <button key={choice} aria-pressed={theme === choice} onClick={() => setChoice(choice)}>{choice}</button>)}</div><a className="nav-email" href={`mailto:${profile.email}`}>For work and collaborations<br /><strong>{profile.email} ↗</strong></a></div>
+    <button className="menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close menu" : "Open menu"}>{open ? "Close" : "Menu"}</button>
+  </div></header>;
 }
