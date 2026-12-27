@@ -11,12 +11,11 @@ const stackPreview = ["TypeScript", "Python", "Next.js", "React", "PyTorch", "Fa
 export default function Home() {
   return <main id="main" className="site-main home-page">
     <section id="top" className="profile-intro" aria-labelledby="home-title">
-      <div className="profile-avatar"><Image src="/work/sebastian.jpg" alt="Sebastian Lazarte in a gray jacket" width={120} height={120} sizes="80px" priority /></div>
-      <p className="intro-kicker">AI engineer / product builder / Philippines</p>
-      <h1 id="home-title">Sebastian Lazarte<span>.</span></h1>
-      <p className="intro-lede">I build useful AI products and thoughtful websites.</p>
-      <p>My work lives where people actually use it: a student’s phone, a factory floor, or a laptop with no signal. I lead engineering at EskwelaGo and build independent products through szae.dev.</p>
-      <SocialLinks />
+      <div className="system-line"><span><i className="availability-dot" /> Available for projects</span><span>AI engineering / Philippines</span><span>UTC +8</span></div>
+      <div className="hero-profile">
+        <div className="hero-portrait"><Image src="/work/sebastian-portrait.png" alt="Sebastian Lazarte in a gray jacket" width={420} height={420} sizes="(max-width: 640px) 220px, 290px" priority /><span>01 / Sebastian</span></div>
+        <div className="hero-copy"><p className="intro-kicker">Independent builder · Philippines</p><h1 id="home-title">Sebastian<br />Lazarte<span>.</span></h1><p className="intro-lede">I build useful AI products and thoughtful websites.</p><p>My work lives where people actually use it: a student’s phone, a factory floor, or a laptop with no signal. I lead engineering at EskwelaGo and build independent products through szae.dev.</p><SocialLinks /></div>
+      </div>
       <div className="profile-facts"><span><i className="availability-dot" />Open to internships & freelance</span><span>National University / BS AI Engineering</span></div>
     </section>
 

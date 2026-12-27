@@ -30,3 +30,7 @@ The site borrows the reference's layout principles and component rhythm. It uses
 ## Second design pass
 
 The initial adaptation had the reference's basic sidebar and routes but repeated the same quiet card treatment across the whole site. The new layer gives the home page a featured product spread, uses a warmer paper and copper palette tied to the portfolio's Philippine product imagery, strengthens the portrait and typography, and makes selected results, project previews, experience, and stack visually distinct. The sidebar now carries a compact current-focus note. The four existing routes retain one navigation and type system, while each page has content-specific density.
+
+## Combined direction, December 28
+
+The two latest screenshots in `Pictures/Screenshots` show Bryl's dark homepage with a narrow navigation rail, a grayscale portrait beside the introduction, fine dividers, and compact proof rows. [Topeh Creates](https://topehcreates.com/) adds a more technical frame: tiny status labels, subtle grid marks, a dark canvas, and a small signal color. The portfolio now combines those ideas in a side-by-side hero, a status line, restrained red and green indicators, monochrome portrait treatment, and the existing project-led content. Sebastian's actual project screenshots and data remain the evidence throughout. The menu stays short because the portfolio has four real page routes.
