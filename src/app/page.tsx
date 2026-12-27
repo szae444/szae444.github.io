@@ -10,15 +10,22 @@ import {
   AFFILIATIONS,
 } from "@/data/portfolio";
 import { ProjectCard } from "@/components/monograph/ProjectCard";
+import { GITHUB_TOTAL_CONTRIBUTIONS, GITHUB_CONTRIBUTION_DAYS } from "@/data/githubActivity";
 
 function HeatmapGrid() {
-  const cells = Array.from({ length: 182 }, (_, i) => {
-    const v = (i * 17 + (i % 7) * 5) % 11;
-    const lvl = v > 8 ? "hm-4" : v > 6 ? "hm-3" : v > 3 ? "hm-2" : v > 1 ? "hm-1" : "";
-    const count = v > 8 ? 9 : v > 6 ? 6 : v > 3 ? 3 : v > 1 ? 1 : 0;
-    return <span key={i} className={`hm-cell ${lvl}`} title={`${count} contributions`} />;
-  });
-  return <div className="heatmap-grid">{cells}</div>;
+  return (
+    <div className="heatmap-scroll">
+      <div className="heatmap-real-grid" role="img" aria-label={`${GITHUB_TOTAL_CONTRIBUTIONS} GitHub contributions in the last year`}>
+        {GITHUB_CONTRIBUTION_DAYS.map(([date, level]) => (
+          <span
+            key={date}
+            className={`hm-cell ${level > 0 ? `hm-${level}` : ""}`}
+            title={`${date}${level > 0 ? ` · activity level ${level}/4` : " · no contributions"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function HomePage() {
@@ -240,11 +247,24 @@ export default function HomePage() {
         </div>
         <div className="heatmap-card sheen-card">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-            <span className="mono-meta">SHIPPING ACTIVITY · GITHUB.COM/SZAE444</span>
-            <span className="mono-meta">23+ PUBLIC REPOS</span>
+            <span className="mono-meta tabular">
+              <strong style={{ color: "rgb(var(--ink))" }}>{GITHUB_TOTAL_CONTRIBUTIONS}</strong> contributions in the last year
+            </span>
+            <span className="mono-meta">DEC 2025 — DEC 2026</span>
           </div>
           <HeatmapGrid />
-          <span className="mono-meta">Python · TypeScript · Next.js 16 · Astro · WebGL2 · Ollama</span>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+            <span className="mono-meta">github.com/szae444</span>
+            <div className="heatmap-legend" aria-hidden="true">
+              <span className="mono-meta" style={{ fontSize: 10 }}>Less</span>
+              <span className="hm-cell" />
+              <span className="hm-cell hm-1" />
+              <span className="hm-cell hm-2" />
+              <span className="hm-cell hm-3" />
+              <span className="hm-cell hm-4" />
+              <span className="mono-meta" style={{ fontSize: 10 }}>More</span>
+            </div>
+          </div>
         </div>
       </section>
 

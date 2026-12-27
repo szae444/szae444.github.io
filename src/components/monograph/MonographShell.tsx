@@ -231,17 +231,20 @@ export default function MonographShell({ children }: { children: React.ReactNode
         </div>
       )}
 
-      {/* Mobile Top Bar */}
+      {/* Mobile Top Bar (Exact bryllim.com minimal header: font-pixel brand + single clean hamburger) */}
       <header className="mobile-bar">
-        <Link href="/" className="brand-name">{SITE_PROFILE.name}</Link>
-        <div className="mobile-actions">
-          <button type="button" className="icon-btn" onClick={() => { playTick(); setAskOpen(true); }} aria-label="Ask anything">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          </button>
-          <button type="button" className="icon-btn" onClick={() => setMobileOpen((v) => !v)} aria-label="Toggle navigation" aria-expanded={mobileOpen}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-          </button>
-        </div>
+        <Link href="/" className="mobile-brand">{SITE_PROFILE.name}</Link>
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={() => { playTick(); setMobileOpen((v) => !v); }}
+          aria-label="Open menu"
+          aria-expanded={mobileOpen}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </header>
 
       {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />}
