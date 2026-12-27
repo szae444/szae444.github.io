@@ -1,28 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Bodoni_Moda, Martian_Mono } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { GeistPixelSquare } from "geist/font/pixel/square";
 import "./globals.css";
-import Caret from "@/components/effects/Caret";
-import Frame from "@/components/effects/Frame";
 import { siteJsonLd } from "@/data/jsonld";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
-
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  style: ["italic"],
-  axes: ["opsz"],
-});
-
-const martian = Martian_Mono({
-  variable: "--font-martian",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://szae444.github.io"),
@@ -57,19 +41,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0b",
+  themeColor: "#ffffff",
 };
 
 // Runs before paint so a saved light theme never flashes dark.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"system";}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="system"
       suppressHydrationWarning
-      className={`${archivo.variable} ${bodoni.variable} ${martian.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable} ${sourceSerif.variable}`}
     >
       <head>
         <script
@@ -83,8 +67,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }}
         />
-        <Caret />
-        <Frame />
         {children}
       </body>
     </html>
