@@ -1,11 +1,35 @@
-import type { Metadata } from "next";
-import { education, experience } from "@/data/content";
-
-export const metadata: Metadata = { title: "Experience — Sebastian Lazarte", description: "Engineering experience and education of Sebastian Lazarte.", alternates: { canonical: "/experience/" } };
+import React from "react";
+import { EXPERIENCE_LIST } from "@/data/portfolio";
 
 export default function ExperiencePage() {
-  return <main id="main" className="site-main inner-page"><header className="page-header"><p className="page-kicker">Work & education</p><h1>experience</h1><p>Engineering, design, and independent building—from student tools to products used across the Philippines.</p></header>
-    <section className="experience-list" aria-label="Work experience">{experience.map((item, index) => <article className="experience-card" key={item.org}><span className="experience-index">{String(index + 1).padStart(2, "0")}</span><div><p className="experience-period">{item.period}</p><h2>{item.org}</h2><p className="experience-role">{item.role}</p><p>{item.note}</p></div></article>)}</section>
-    <section className="inner-section education-section"><div className="section-head"><h2><span>04</span><span aria-hidden="true">—</span>education</h2></div><h3>{education.school}</h3><p>{education.degree} <span className="education-period">/ {education.period}</span></p></section>
-  </main>;
+  return (
+    <div className="page-wrap">
+      <h1 className="page-h1">experience</h1>
+      <p className="page-lead">
+        Building applied AI systems, nationwide student platforms, and client storefronts across hackathons and production deployments.
+      </p>
+      <div className="timeline">
+        {EXPERIENCE_LIST.map((e) => (
+          <div key={e.org} className="tl-org">
+            <div className="tl-rail-col">
+              <div className="tl-monogram">{e.mono}</div>
+              <div className="tl-line" />
+            </div>
+            <div>
+              <h2 className="tl-company">{e.org}</h2>
+              <p className="tl-sub">{e.meta}</p>
+              <h3 className="tl-role">{e.role}</h3>
+              <p className="tl-dates">{e.dates}</p>
+              <p className="tl-copy">{e.copy}</p>
+              <div className="pill-wrap">
+                {e.skills.map((s) => (
+                  <span key={s} className="mono-pill">{s}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }

@@ -1,56 +1,265 @@
-import Image from "next/image";
+import React from "react";
 import Link from "next/link";
-import { education, experience, profile, stats, toolkit, work } from "@/data/content";
-import SectionHead from "@/components/minimal/SectionHead";
-import SocialLinks from "@/components/minimal/SocialLinks";
-import ContactCopy from "@/components/minimal/ContactCopy";
+import {
+  SITE_PROFILE,
+  PORTFOLIO_PROJECTS,
+  EXPERIENCE_LIST,
+  BLOG_POSTS,
+  CERTIFICATIONS,
+  RECOMMENDATIONS,
+  AFFILIATIONS,
+} from "@/data/portfolio";
+import { ProjectCard } from "@/components/monograph/ProjectCard";
 
-const featured = work.slice(0, 4);
-const stackPreview = ["TypeScript", "Python", "Next.js", "React", "PyTorch", "FastAPI", "Firebase", "WebGL2", "Ollama", "SQLite"];
+function HeatmapGrid() {
+  const cells = Array.from({ length: 182 }, (_, i) => {
+    const v = (i * 17 + (i % 7) * 5) % 11;
+    const lvl = v > 8 ? "hm-4" : v > 6 ? "hm-3" : v > 3 ? "hm-2" : v > 1 ? "hm-1" : "";
+    const count = v > 8 ? 9 : v > 6 ? 6 : v > 3 ? 3 : v > 1 ? 1 : 0;
+    return <span key={i} className={`hm-cell ${lvl}`} title={`${count} contributions`} />;
+  });
+  return <div className="heatmap-grid">{cells}</div>;
+}
 
-export default function Home() {
-  return <main id="main" className="site-main home-page">
-    <section id="top" className="profile-intro" aria-labelledby="home-title">
-      <div className="system-line"><span><i className="availability-dot" /> Available for projects</span><span>AI engineering / Philippines</span><span>UTC +8</span></div>
-      <div className="hero-profile">
-        <div className="hero-portrait"><Image src="/work/sebastian-portrait.png" alt="Sebastian Lazarte in a gray jacket" width={420} height={420} sizes="(max-width: 640px) 220px, 290px" priority /><span>01 / Sebastian</span></div>
-        <div className="hero-copy"><p className="intro-kicker">Independent builder · Philippines</p><h1 id="home-title">Sebastian<br />Lazarte<span>.</span></h1><p className="intro-lede">I build useful AI products and thoughtful websites.</p><p>My work lives where people actually use it: a student’s phone, a factory floor, or a laptop with no signal. I lead engineering at EskwelaGo and build independent products through szae.dev.</p><SocialLinks /></div>
-      </div>
-      <div className="profile-facts"><span><i className="availability-dot" />Open to internships & freelance</span><span>National University / BS AI Engineering</span></div>
-    </section>
+export default function HomePage() {
+  return (
+    <div className="page-wrap" id="top">
+      {/* [1] Hero (Full B&W Archival Portrait + Geist Mono Title + Real Socials) */}
+      <section className="home-hero">
+        <div className="hero-photo-wrap">
+          <img src="/work/sebastian-hero.png" alt="Sebastian Lazarte" className="hero-photo-img" />
+        </div>
+        <div>
+          <h1 className="hero-name">{SITE_PROFILE.name}</h1>
+          <p className="hero-bio">
+            I build AI products that work where people actually are: on a student’s phone, a factory floor, a laptop with no signal.
+          </p>
+          <p className="hero-bio">
+            AI Engineering at National University, head engineer of EskwelaGo, and founder of <code>{SITE_PROFILE.studio}</code> — writing websites and local-first software from scratch.
+          </p>
+          <div className="hero-links">
+            <a href={SITE_PROFILE.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+            <a href={SITE_PROFILE.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+            <a href={`mailto:${SITE_PROFILE.email}`}>email ↗</a>
+            <Link href="/presentation/">keynote ↗</Link>
+          </div>
+        </div>
+      </section>
 
-    <Link className="feature-story" href="/projects/#eskwelago" aria-label="Explore EskwelaGo project">
-      <span className="feature-story-copy"><span className="feature-eyebrow">Featured build <span>01 / 07</span></span><span className="feature-title">Ideas for people.<br /><em>Built for reality.</em></span><span className="feature-description">From 17,003 Philippine schools in EskwelaGo to AI that works without a network, I build for the conditions people actually face.</span><span className="feature-cta">Explore the work <span aria-hidden="true">↗</span></span></span>
-      <span className="feature-story-media"><Image src="/work/eskwelago.jpg" alt="" width={960} height={600} sizes="(max-width: 640px) 100vw, 420px" /><span>EskwelaGo / 2026</span></span>
-    </Link>
+      {/* [2] Recognition Strip */}
+      <section className="recognition-strip" aria-label="Recognition">
+        <div className="rec-item">
+          <svg className="rec-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 4h16v16h-4V8H4V4zm0 10 6-6v6H4zm0 2h6v4H4v-4z" />
+          </svg>
+          <div>
+            <span className="rec-title">AMD Hackathon</span>
+            <span className="rec-sub">ACT III · FOREMAN</span>
+          </div>
+        </div>
+        <div className="rec-item">
+          <svg className="rec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" /><circle cx="12" cy="5" r="1.5" /><circle cx="12" cy="19" r="1.5" /><circle cx="5" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
+          </svg>
+          <div>
+            <span className="rec-title">AppBuildersPH</span>
+            <span className="rec-sub">LOCAL AI · 2026</span>
+          </div>
+        </div>
+        <div className="rec-item">
+          <svg className="rec-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 6l6 6-6 6V6zm7 0l6 6-6 6V6zm7 0l4 6-4 6V6z" />
+          </svg>
+          <div>
+            <span className="rec-title">EskwelaGo</span>
+            <span className="rec-sub">HEAD ENGINEER · PH</span>
+          </div>
+        </div>
+      </section>
 
-    <section className="home-section" aria-labelledby="results-title">
-      <SectionHead number="01" title="at a glance" />
-      <h2 className="sr-only" id="results-title">Selected results</h2>
-      <div className="result-grid">{[stats[0], stats[1], stats[4]].map((item) => <div className="result-cell" key={item.label}><strong>{item.value}</strong><span>{item.label}</span><p>{item.note}</p></div>)}</div>
-    </section>
+      {/* [3] 3-Col Stats Strip + Horizontal Halftone Band */}
+      <section className="stats-strip" aria-label="Highlights">
+        <a href="https://eskwelago.vercel.app" target="_blank" rel="noopener noreferrer" className="stat-cell">
+          <span className="stat-num tabular">17,003 <span className="stat-arrow">↗</span></span>
+          <span className="stat-label">SCHOOLS INDEXED</span>
+        </a>
+        <a href="https://szae444.github.io/foreman-amd-hackathon/" target="_blank" rel="noopener noreferrer" className="stat-cell">
+          <span className="stat-num tabular">12/12 <span className="stat-arrow">↗</span></span>
+          <span className="stat-label">CPU FAULTS DIAGNOSED</span>
+        </a>
+        <a href={SITE_PROFILE.github} target="_blank" rel="noopener noreferrer" className="stat-cell">
+          <span className="stat-num tabular">23+ <span className="stat-arrow">↗</span></span>
+          <span className="stat-label">PUBLIC REPOS</span>
+        </a>
+      </section>
+      <div className="halftone-divider halftone halftone-dense mask-fade-x" aria-hidden="true" />
 
-    <section className="home-section" id="projects" aria-label="Selected projects">
-      <SectionHead number="02" title="projects" href="/projects" action="all projects" />
-      <div className="project-preview-grid">{featured.map((project) => <Link href={`/projects#${project.slug}`} className="project-preview" key={project.slug}><span className="preview-image"><Image src={project.image} alt="" width={640} height={400} sizes="(max-width: 640px) 100vw, 320px" /></span><span className="preview-kind">{project.kind}</span><strong>{project.name}</strong><span className="preview-summary">{project.oneLiner}</span><span className="preview-arrow">View project ↗</span></Link>)}</div>
-    </section>
+      {/* [4] Open Borderless Featured Playbook Row */}
+      <Link href="/shop/" className="promo-banner">
+        <div className="mini-book" aria-hidden="true">
+          <span className="mini-book-title">Szae’s Design System</span>
+          <span className="mini-book-sub">Anti-AI-Slop</span>
+        </div>
+        <div>
+          <div className="promo-new-row">
+            <span className="pill-new">NEW</span>
+            <span className="mono-meta" style={{ fontSize: 10, letterSpacing: "0.12em" }}>GUIDE</span>
+          </div>
+          <h2 style={{ margin: "0 0 6px", fontSize: 15.5, fontWeight: 600 }}>Szae’s Design System</h2>
+          <p className="hero-bio" style={{ margin: "0 0 8px" }}>
+            Every rule I use to eliminate AI slop — combining OKLCH color systems, non-cliché typography, spring physics, and strict layout craft.
+          </p>
+          <span className="mono-meta" style={{ fontSize: 11 }}>Free &amp; open source →</span>
+        </div>
+      </Link>
 
-    <section className="home-section" id="experience" aria-label="Experience preview">
-      <SectionHead number="03" title="experience" href="/experience" action="full history" />
-      <div className="timeline-preview">{experience.map((item) => <div className="timeline-row" key={item.org}><span>{item.period}</span><strong>{item.role}</strong><span>{item.org}</span></div>)}</div>
-      <div className="stack-preview"><div className="section-head subhead"><h2>stack</h2><Link href="/stack">view all →</Link></div><div className="stack-chips">{stackPreview.map((item) => <span key={item}>{item}</span>)}</div></div>
-    </section>
+      {/* [5] 01 — blog */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">01 — blog</h2>
+          <Link href="/blog/" className="section-more">all posts →</Link>
+        </div>
+        {BLOG_POSTS.slice(0, 3).map((p) => (
+          <Link key={p.slug} href={`/blog/?post=${p.slug}`} className="home-blog-row">
+            <div>
+              <h3 className="home-blog-title">{p.title}</h3>
+              <p className="home-blog-sub">{p.excerpt}</p>
+            </div>
+            <span className="mono-meta" style={{ whiteSpace: "nowrap" }}>{p.date}</span>
+          </Link>
+        ))}
+      </section>
 
-    <section className="home-section" id="about" aria-label="About Sebastian">
-      <SectionHead number="04" title="about" />
-      <div className="about-home"><h2>Curious by nature. Builder by choice.</h2><div><p>I started coding for fun. That part hasn’t changed. I’m an AI Engineering student at National University, head engineer at EskwelaGo, and founder of szae.dev.</p><p>I care about products that work under real constraints. Foreman and Tantiya run their models locally; 800k keeps money data on your phone; Archive develops photos without uploading them.</p><p><strong>{education.degree}</strong><br />{education.school}</p><p>{toolkit}</p></div></div>
-    </section>
+      {/* [6] 02 — projects */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">02 — projects</h2>
+          <Link href="/projects/" className="section-more">all {PORTFOLIO_PROJECTS.length} projects →</Link>
+        </div>
+        <div className="projects-stack">
+          {PORTFOLIO_PROJECTS.slice(0, 4).map((p) => (
+            <ProjectCard key={p.name} p={p} />
+          ))}
+        </div>
+      </section>
 
-    <section className="home-section contact-home" id="contact" aria-label="Contact Sebastian">
-      <SectionHead number="05" title="say hello" />
-      <h2>Have something worth building?</h2>
-      <p>For an internship, a website, local AI work, or just a good conversation, I’d like to hear from you.</p>
-      <div className="contact-line"><a href={`mailto:${profile.email}`}>{profile.email} ↗</a><ContactCopy email={profile.email} /></div>
-    </section>
-  </main>;
+      {/* [7] 03 — experience + Stack preview */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">03 — experience</h2>
+          <Link href="/experience/" className="section-more">full history →</Link>
+        </div>
+        {EXPERIENCE_LIST.map((e) => (
+          <div key={e.org} className="home-exp-row">
+            <span className="mono-meta tabular">{e.year}</span>
+            <div><strong>{e.role}</strong> <span className="muted">· {e.org}</span></div>
+            <span className="mono-meta">{e.mono}</span>
+          </div>
+        ))}
+
+        <div className="home-section-head" style={{ marginTop: 26, marginBottom: 12 }}>
+          <span className="cat-label" style={{ margin: 0 }}>STACK</span>
+          <Link href="/stack/" className="section-more">view all →</Link>
+        </div>
+        <div className="stack-pills">
+          {["TypeScript", "Python", "Next.js 16", "React 19", "Astro", "PyTorch", "Ollama", "WebGL2", "FastMCP", "Tailwind CSS"].map((s) => (
+            <span key={s} className="stack-chip">{s}</span>
+          ))}
+        </div>
+      </section>
+
+      {/* [8] 04 — certifications */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">04 — certifications</h2>
+          <Link href="/certifications/" className="section-more">all certifications →</Link>
+        </div>
+        <div className="cert-deck" style={{ marginBottom: 0 }}>
+          {CERTIFICATIONS.map((c) => (
+            <a
+              key={c.title}
+              href={c.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-card sheen-card"
+              style={{ "--rot": c.rot } as React.CSSProperties}
+            >
+              <div className="cert-icon">{c.code}</div>
+              <h3 className="cert-title">{c.title}</h3>
+              <span className="cert-issuer">{c.issuer}</span>
+              <span className="cert-verify">‹ VERIFY ›</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* [9] 05 — recommendations */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">05 — recommendations</h2>
+          <Link href="/recommendations/" className="section-more">all recommendations →</Link>
+        </div>
+        <div className="bento-grid" style={{ marginBottom: 0 }}>
+          {RECOMMENDATIONS.slice(0, 2).map((r) => (
+            <article key={r.name} className="rec-card sheen-card" style={{ marginBottom: 0 }}>
+              <div className="rec-quote-mark">“</div>
+              <p className="rec-body">{r.quote}</p>
+              <div className="rec-author">
+                <span className="presence-avatar">{r.initials}</span>
+                <div><strong>{r.name}</strong><span>{r.role}</span></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* [10] 06 — affiliations */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">06 — affiliations</h2>
+          <Link href="/affiliations/" className="section-more">all affiliations →</Link>
+        </div>
+        <div className="home-aff-grid">
+          {AFFILIATIONS.slice(0, 3).map((a) => (
+            <a key={a.name} href={a.link} target="_blank" rel="noopener noreferrer" className="home-aff-card sheen-card">
+              <span className="tl-monogram" style={{ width: 34, height: 34, fontSize: 11 }}>{a.code}</span>
+              <div>
+                <strong style={{ display: "block", fontSize: 13 }}>{a.name}</strong>
+                <span className="mono-meta" style={{ fontSize: 10 }}>{a.role}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* [11] 07 — github */}
+      <section className="home-section">
+        <div className="home-section-head">
+          <h2 className="section-num-h2">07 — github</h2>
+          <a href={SITE_PROFILE.github} target="_blank" rel="noopener noreferrer" className="section-more">@szae444 ↗</a>
+        </div>
+        <div className="heatmap-card sheen-card">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+            <span className="mono-meta">SHIPPING ACTIVITY · GITHUB.COM/SZAE444</span>
+            <span className="mono-meta">23+ PUBLIC REPOS</span>
+          </div>
+          <HeatmapGrid />
+          <span className="mono-meta">Python · TypeScript · Next.js 16 · Astro · WebGL2 · Ollama</span>
+        </div>
+      </section>
+
+      {/* [12] Say Hello */}
+      <section className="say-hello sheen-card">
+        <h2 className="page-h1" style={{ fontSize: 22, marginBottom: 8 }}>say hello</h2>
+        <p className="page-lead" style={{ margin: "0 auto 20px" }}>
+          Open to internships, freelance builds, and early-stage teams shipping real AI &amp; web products.
+        </p>
+        <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
+          <Link href="/consulting/" className="btn-solid-sm">Work with me →</Link>
+          <Link href="/collabs/" className="action-pill">Collabs</Link>
+          <a href={`mailto:${SITE_PROFILE.email}`} className="action-pill">Email ↗</a>
+        </div>
+      </section>
+    </div>
+  );
 }

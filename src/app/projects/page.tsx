@@ -1,15 +1,38 @@
-import type { Metadata } from "next";
-import Projects from "@/components/minimal/Projects";
-import { sideWork, work } from "@/data/content";
+"use client";
 
-export const metadata: Metadata = { title: "Projects — Sebastian Lazarte", description: "Products, local AI, and websites built by Sebastian Lazarte.", alternates: { canonical: "/projects/" } };
+import React, { useState } from "react";
+import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
+import { ProjectCard } from "@/components/monograph/ProjectCard";
 
 export default function ProjectsPage() {
-  return <main id="main" className="site-main page-wide inner-page"><header className="page-header"><p className="page-kicker">Selected work / 2026</p><h1>projects</h1><p>Products, local AI, and websites I’ve designed and shipped. Each project starts with a real problem and ends with something people can use.</p></header>
-    <Projects projects={work} />
-    <section className="inner-section" id="more" aria-labelledby="more-title"><div className="section-head"><h2 id="more-title"><span>02</span><span aria-hidden="true">—</span>more work</h2></div><div className="more-list">{sideWork.map((item, index) => {
-      const body = <><span className="more-number">{String(index + 1).padStart(2, "0")}</span><span className="more-info"><strong>{item.name}</strong><small>{item.kind} / {item.year}</small><span>{item.note}</span></span><span className="more-arrow" aria-hidden="true">{item.url ? "↗" : ""}</span></>;
-      return item.url ? <a className="more-row" key={item.name} href={item.url} target="_blank" rel="noopener noreferrer">{body}</a> : <div className="more-row" key={item.name}>{body}</div>;
-    })}</div></section>
-  </main>;
+  const [filter, setFilter] = useState<"all" | "ai" | "web" | "play">("all");
+  const list = filter === "all" ? PORTFOLIO_PROJECTS : PORTFOLIO_PROJECTS.filter((p) => p.cat === filter);
+
+  return (
+    <div className="page-wrap">
+      <h1 className="page-h1">projects</h1>
+      <p className="page-lead">
+        Products, local-first AI systems, and client platforms I’ve designed and shipped — spanning EdTech, offline ML, WebGL2, and editorial web.
+      </p>
+      <div className="filter-pills">
+        {(
+          [
+            ["all", `All (${PORTFOLIO_PROJECTS.length})`],
+            ["ai", "AI / ML"],
+            ["web", "Web & Client"],
+            ["play", "PWAs & Games"],
+          ] as const
+        ).map(([k, lbl]) => (
+          <button key={k} type="button" className={`pill-filter ${filter === k ? "is-active" : ""}`} onClick={() => setFilter(k)}>
+            {lbl}
+          </button>
+        ))}
+      </div>
+      <div className="projects-stack">
+        {list.map((p) => (
+          <ProjectCard key={p.name} p={p} />
+        ))}
+      </div>
+    </div>
+  );
 }
