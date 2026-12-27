@@ -26,3 +26,7 @@ Reference: [bryllim.com](https://bryllim.com/) and its [public design skill](htt
 ## Implementation boundaries
 
 The site borrows the reference's layout principles and component rhythm. It uses Sebastian's own portrait, copy, projects, metrics, and links. It does not use Bryl's assets, biography, claims, or interactive games.
+
+## Second design pass
+
+The initial adaptation had the reference's basic sidebar and routes but repeated the same quiet card treatment across the whole site. The new layer gives the home page a featured product spread, uses a warmer paper and copper palette tied to the portfolio's Philippine product imagery, strengthens the portrait and typography, and makes selected results, project previews, experience, and stack visually distinct. The sidebar now carries a compact current-focus note. The four existing routes retain one navigation and type system, while each page has content-specific density.

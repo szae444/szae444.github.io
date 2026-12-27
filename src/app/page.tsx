@@ -20,6 +20,11 @@ export default function Home() {
       <div className="profile-facts"><span><i className="availability-dot" />Open to internships & freelance</span><span>National University / BS AI Engineering</span></div>
     </section>
 
+    <Link className="feature-story" href="/projects/#eskwelago" aria-label="Explore EskwelaGo project">
+      <span className="feature-story-copy"><span className="feature-eyebrow">Featured build <span>01 / 07</span></span><span className="feature-title">Ideas for people.<br /><em>Built for reality.</em></span><span className="feature-description">From 17,003 Philippine schools in EskwelaGo to AI that works without a network, I build for the conditions people actually face.</span><span className="feature-cta">Explore the work <span aria-hidden="true">↗</span></span></span>
+      <span className="feature-story-media"><Image src="/work/eskwelago.jpg" alt="" width={960} height={600} sizes="(max-width: 640px) 100vw, 420px" /><span>EskwelaGo / 2026</span></span>
+    </Link>
+
     <section className="home-section" aria-labelledby="results-title">
       <SectionHead number="01" title="at a glance" />
       <h2 className="sr-only" id="results-title">Selected results</h2>
