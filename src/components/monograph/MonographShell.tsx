@@ -252,7 +252,12 @@ export default function MonographShell({ children }: { children: React.ReactNode
       <div className="site-shell">
         <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Site navigation">
           <div>
-            <Link href="/" className="brand-name" onClick={playTick}>{SITE_PROFILE.name}</Link>
+            <div className="sidebar-header-row">
+              <Link href="/" className="brand-name" onClick={playTick}>{SITE_PROFILE.name}</Link>
+              <button type="button" className="sidebar-close-btn" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              </button>
+            </div>
 
             <nav className="nav-groups">
               <div className="nav-group">

@@ -148,7 +148,6 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 
 
 .site-shell {
   position: relative;
-  z-index: 1;
   max-width: 1020px;
   margin: 0 auto;
   padding: 0 32px;
@@ -178,6 +177,26 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 
   color: rgb(var(--ink));
   margin-bottom: 22px;
 }
+.sidebar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.sidebar-header-row .brand-name { margin-bottom: 0; }
+.sidebar-close-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--g200));
+  background: rgb(var(--g50));
+  color: rgb(var(--g500));
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sidebar-close-btn:hover { color: rgb(var(--ink)); }
 
 .nav-groups { display: flex; flex-direction: column; gap: 10px; }
 .nav-group { display: flex; flex-direction: column; gap: 3px; }
@@ -783,13 +802,14 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 
   .mobile-menu-btn:hover { color: rgb(var(--ink)); }
 
   .sidebar {
-    position: fixed; left: 0; top: 0; bottom: 0; width: 264px; height: 100dvh;
-    padding: 26px 24px; background: rgb(var(--bg));
+    position: fixed; left: 0; top: 0; bottom: 0; width: 272px; height: 100dvh;
+    padding: 22px 24px 28px; background: rgb(var(--bg));
     transform: translateX(-100%); transition: transform 260ms var(--ease-out);
-    border-right: 1px solid rgb(var(--g200)); z-index: 70;
+    border-right: 1px solid rgb(var(--g200)); z-index: 80;
   }
   .sidebar.is-open { transform: translateX(0); }
-  .sidebar-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(2px); }
+  .sidebar-close-btn { display: inline-flex; }
+  .sidebar-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(2px); }
   .main-shell { padding: 32px 24px 80px; }
   .page-wrap { max-width: 680px; margin: 0 auto; }
   .rec-masonry { columns: 2; }
