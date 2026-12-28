@@ -1,6 +1,6 @@
-﻿# Sebastian Lazarte portfolio
+# Sebastian Lazarte portfolio
 
-The source for [szae444.github.io](https://szae444.github.io), a static Next.js portfolio.
+Source for [szae444.github.io](https://szae444.github.io), a static Next.js portfolio.
 
 ## Local development
 
@@ -9,13 +9,15 @@ npm ci
 npm run dev
 ```
 
-Run `npm run lint` and `npm run build` before publishing. The build exports static files to `out/`; the GitHub Actions workflow deploys them to GitHub Pages when `master` changes.
+Open the local URL printed by Next.js. Before publishing, run `npm run lint`, `npm run build`, and `npm run smoke` while the dev server is running at `http://localhost:3200`. GitHub Actions exports the site to `out/` and deploys to GitHub Pages when `master` changes.
 
-## Project structure
+## Structure
 
-- `src/data/content.ts` holds the portfolio copy, projects, links, and profile details.
-- `src/app/page.tsx` lays out the page sections.
-- `src/components/minimal/` holds the interactive navigation, project details, and copy control.
-- `src/app/globals.css` holds the light and dark design tokens and responsive styles.
+- `src/data/portfolio.ts`: profile, projects, writing, links, and page content.
+- `src/data/githubActivity.ts`: dated GitHub contribution snapshot.
+- `src/app/`: the homepage and 13 interior routes.
+- `src/components/monograph/`: shared shell and interactive components.
+- `src/app/globals.css`: design tokens, layout, motion, and responsive styles.
+- `scripts/smoke.mjs`: browser checks for routes and key interactions.
 
-The visual language adapts [bryl-minimal-design](https://github.com/bryllim/bryl-minimal-design) for this portfolio.
+The design draws on the layout language of [Bryl Minimal Design](https://github.com/bryllim/bryl-minimal-design) and the expressive typography and motion of [Topeh Creates](https://topehcreates.com/). Content and imagery are Sebastian's own. Legacy `/certifications/` and `/recommendations/` URLs now show milestones and public proof of work; no certificates or testimonials are implied.

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { BLOG_POSTS } from "@/data/portfolio";
+import Image from "next/image";
+import { BLOG_POSTS, BLOG_POSTS_BY_DATE } from "@/data/portfolio";
 
 function DitherArt({ type }: { type: "radar" | "pipeline" | "scan" | "grid" }) {
   if (type === "radar") {
@@ -41,9 +42,11 @@ export default function BlogPage() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const p = params.get("post");
-    if (p && BLOG_POSTS.some((b) => b.slug === p)) setActiveSlug(p);
+    const id = window.setTimeout(() => {
+      const p = new URLSearchParams(window.location.search).get("post");
+      if (p && BLOG_POSTS.some((b) => b.slug === p)) setActiveSlug(p);
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   if (activeSlug) {
@@ -62,7 +65,7 @@ export default function BlogPage() {
         </div>
         {post.thumb ? (
           <div style={{ borderRadius: 14, overflow: "hidden", border: "1px solid rgb(var(--g200))" }}>
-            <img src={post.thumb} alt={post.title} />
+            <Image src={post.thumb} alt={post.title} width={960} height={600} sizes="(max-width: 640px) 100vw, 680px" />
           </div>
         ) : (
           <div className="article-hero-art"><DitherArt type={post.art} /></div>
@@ -87,10 +90,10 @@ export default function BlogPage() {
       </div>
       <p className="page-lead">Engineering notes on local-first AI, grounded RAG, and shipping real software.</p>
       <div className={`blog-list ${view === "grid" ? "is-grid" : ""}`}>
-        {BLOG_POSTS.map((p) => (
+        {BLOG_POSTS_BY_DATE.map((p) => (
           <button key={p.slug} type="button" className="blog-row" onClick={() => setActiveSlug(p.slug)}>
             <div className="blog-thumb">
-              {p.thumb ? <img src={p.thumb} alt={p.title} /> : <DitherArt type={p.art} />}
+              {p.thumb ? <Image src={p.thumb} alt={p.title} width={480} height={300} sizes="(max-width: 640px) 100vw, 240px" /> : <DitherArt type={p.art} />}
             </div>
             <div>
               <span className="mono-meta">{p.date}</span>

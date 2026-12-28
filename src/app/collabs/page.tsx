@@ -25,16 +25,16 @@ export default function CollabsPage() {
   return (
     <div className="page-wrap">
       <h1 className="page-h1">collabs</h1>
-      <p className="page-lead">Partnering with builders, hackathons, and studios on AI launches, developer education, and visual campaigns.</p>
+      <p className="page-lead">I collaborate on student tools, client websites, and local AI experiments. A few projects with shared work are below.</p>
       <div className="logo-strip">
-        {["AMD", "VERCEL", "GITHUB", "ASTRO", "NEXT.JS", "PYTORCH"].map((b) => (
+        {["ESKWELAGO", "UNO HEADWEAR", "ATTITUDE DESIGN STUDIO"].map((b) => (
           <div key={b} className="logo-cell">{b}</div>
         ))}
       </div>
       <div className="world-map-card sheen-card">
         <WorldDotMap />
         <div className="mono-meta" style={{ marginTop: 10, letterSpacing: "0.16em" }}>
-          WORKING WITH BUILDERS &amp; TEAMS WORLDWIDE · BASED IN PH
+          BASED IN THE PHILIPPINES · OPEN TO REMOTE COLLABORATION
         </div>
       </div>
       <InquiryCard kicker="COLLABORATION INQUIRY" />

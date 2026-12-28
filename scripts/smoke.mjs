@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = process.env.SMOKE_BASE_URL ?? "http://localhost:3200";
+const routes = [
+  "/", "/projects/", "/experience/", "/stack/", "/blog/", "/shop/",
+  "/gear/", "/resources/", "/collabs/", "/consulting/", "/certifications/",
+  "/recommendations/", "/affiliations/", "/presentation/",
+];
+
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+page.on("pageerror", (error) => errors.push(error.message));
+
+try {
+  for (const route of routes) {
+    const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+    assert.equal(response?.status(), 200, `${route} returned ${response?.status()}`);
+    assert.ok(await page.locator("h1").count(), `${route} has no h1`);
+  }
+
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base, { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 1, `Home overflows by ${overflow}px at ${width}px`);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  assert.equal(await page.getByRole("button", { name: "Close menu" }).getAttribute("aria-expanded"), "true");
+  await page.getByRole("link", { name: "Projects", exact: true }).click();
+  await page.waitForURL("**/projects/");
+  assert.equal(await page.getByRole("button", { name: "Open menu" }).getAttribute("aria-expanded"), "false");
+  await page.getByRole("button", { name: "AI / ML" }).click();
+  assert.ok(await page.locator(".project-card").count() > 0, "Project filter returned no cards");
+
+  await page.goto(`${base}/blog/`, { waitUntil: "networkidle" });
+  await page.locator(".blog-row").first().click();
+  assert.ok(await page.locator(".article-title").isVisible(), "Blog article did not open");
+
+  await page.goto(`${base}/shop/`, { waitUntil: "networkidle" });
+  await page.locator(".shop-card").first().click();
+  assert.ok(await page.locator(".shop-detail-hero").isVisible(), "Source item did not open");
+
+  assert.deepEqual(errors, [], `Browser errors: ${errors.join("; ")}`);
+  process.stdout.write(`Passed: ${routes.length} routes, 3 viewports, mobile menu, filters, article, source detail.\n`);
+} finally {
+  await browser.close();
+}

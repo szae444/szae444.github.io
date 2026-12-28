@@ -1,36 +1,32 @@
-# Bryl site design review
+# Portfolio design reference
 
-Reference: [bryllim.com](https://bryllim.com/) and its [public design skill](https://github.com/bryllim/bryl-minimal-design/blob/main/SKILL.md), reviewed December 2026.
+Reviewed December 2026: [Bryllim](https://bryllim.com/), [Bryl Minimal Design](https://github.com/bryllim/bryl-minimal-design), [Topeh Creates](https://topehcreates.com/), and the two latest Bryllim screenshots in `Pictures/Screenshots`.
 
-## Shared system
+## Direction
 
-- A fixed, narrow sidebar holds page navigation, small utility controls, theme choices, and contact. Content occupies a restrained reading column.
-- White and near-black themes use the same semantic gray ramp. Emphasis comes from ink inversion, type, spacing, and image treatment rather than an accent color.
-- Geist carries body text, Geist Mono carries small technical labels, Geist Pixel Square carries short display titles and numbered section headings, and Source Serif 4 is reserved for longer reading.
-- Sections have generous vertical space and one-pixel dividers. Cards use soft borders, rounded corners, and subtle shadows. Tiny halftone fields appear selectively.
-- Motion is short and eased: a staggered entrance, small hover lifts, and a slow status pulse. Reduced-motion preference removes these effects.
+Bryllim supplies the narrow navigation rail, portrait beside the introduction, quiet dividers, compact evidence rows, pixel headings, and consistent interior page rhythm. Topeh contributes larger editorial type, a small technical status line, an orbital graphic, and more expressive motion. The result is adapted to Sebastian's own portrait, projects, social marks, copy, and verified links.
 
-## Page patterns
+The homepage uses a dark monograph layout with featured project content, a status line, GitHub activity snapshot, and an orbital section. Motion uses short entrances and hover changes, with a reduced motion path. Interior pages share one shell while varying their content density.
 
-| Reference page | Observed structure | Portfolio adaptation |
-| --- | --- | --- |
-| [Home](https://bryllim.com/) | Portrait and concise biography, social links, proof points, then numbered previews linking to deeper pages. | Sebastian portrait, truthful summary and results, project previews, experience, stack, about, contact. |
-| [Projects](https://bryllim.com/projects) | A short pixel title and introduction, then image-led project cards with compact labels and external links. | Featured products receive image cards and expandable case details; smaller work stays in a ruled list. |
-| [Experience](https://bryllim.com/experience) | A title followed by detailed, chronological role entries. | Verified roles and education from the portfolio content file. |
-| [Stack](https://bryllim.com/stack) | Technologies grouped by discipline as compact tags. | Tools used by the portfolio's actual projects, grouped by work area. |
-| [Blog](https://bryllim.com/blog) and [post](https://bryllim.com/posts/when-people-call-your-app-too-simple) | A dated reading list opens into a narrow, serif long-form article. | No blog route until Sebastian has posts to publish. |
-| [Shop](https://bryllim.com/shop), [Gear](https://bryllim.com/gear), [Resources](https://bryllim.com/resources) | The same title, introduction, and category rhythm supports product and directory lists. | Not added without portfolio content for those categories. |
-| [Certifications](https://bryllim.com/certifications), [Recommendations](https://bryllim.com/recommendations), [Affiliations](https://bryllim.com/affiliations) | Credentials, attributed quotations, and organizations use consistent card or list patterns. | Not added without verifiable personal entries. |
-| [Collabs](https://bryllim.com/collabs) and [Consulting](https://bryllim.com/consulting) | Service descriptions lead to a detailed inquiry form. | The current portfolio keeps a direct email contact rather than implying services or pricing. |
+## Page map
 
-## Implementation boundaries
+| Route | Content |
+| --- | --- |
+| `/` | Portrait, bio, proof points, project and writing previews, activity, contact |
+| `/projects/` | Featured projects and project detail interactions |
+| `/experience/` | Chronological work and study |
+| `/stack/` | Technologies by work area |
+| `/blog/` | Dated build notes and article view |
+| `/shop/` | Public source repositories, labeled as a source shelf |
+| `/gear/` | Project testing surfaces and tools |
+| `/resources/` | Useful resources |
+| `/certifications/` | Hackathon milestones; legacy URL retained |
+| `/recommendations/` | Public proof of work; legacy URL retained |
+| `/affiliations/` | Communities and affiliations |
+| `/collabs/` | Collaboration context and inquiry |
+| `/consulting/` | Engineering focus and inquiry |
+| `/presentation/` | Portfolio presentation |
 
-The site borrows the reference's layout principles and component rhythm. It uses Sebastian's own portrait, copy, projects, metrics, and links. It does not use Bryl's assets, biography, claims, or interactive games.
+## Content rules
 
-## Second design pass
-
-The initial adaptation had the reference's basic sidebar and routes but repeated the same quiet card treatment across the whole site. The new layer gives the home page a featured product spread, uses a warmer paper and copper palette tied to the portfolio's Philippine product imagery, strengthens the portrait and typography, and makes selected results, project previews, experience, and stack visually distinct. The sidebar now carries a compact current-focus note. The four existing routes retain one navigation and type system, while each page has content-specific density.
-
-## Combined direction, December 28
-
-The two latest screenshots in `Pictures/Screenshots` show Bryl's dark homepage with a narrow navigation rail, a grayscale portrait beside the introduction, fine dividers, and compact proof rows. [Topeh Creates](https://topehcreates.com/) adds a more technical frame: tiny status labels, subtle grid marks, a dark canvas, and a small signal color. The portfolio now combines those ideas in a side-by-side hero, a status line, restrained red and green indicators, monochrome portrait treatment, and the existing project-led content. Sebastian's actual project screenshots and data remain the evidence throughout. The menu stays short because the portfolio has four real page routes.
+Project claims should point to public work when available. Private repositories are described without dead source links. The site does not present invented testimonials, certificates, partnerships, viewer counts, or chat presence. The project guide is a fixed portfolio FAQ. The GitHub heatmap is a dated snapshot, not live activity.

@@ -22,7 +22,7 @@ export default function GearPage() {
   return (
     <div className="page-wrap">
       <h1 className="page-h1">gear</h1>
-      <p className="page-lead">The hardware and local-first tools I use to build AI models, code, and produce visual work.</p>
+      <p className="page-lead">The compute and software environments behind selected builds. Each item points to a real workflow in the portfolio.</p>
       {GEAR_GROUPS.map((g) => (
         <section key={g.cat} style={{ marginBottom: 34 }}>
           <h2 className="cat-label">{g.cat}</h2>

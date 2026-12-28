@@ -24,10 +24,19 @@ function answerQuestion(q: string): string {
   if (lq.includes("800k") || lq.includes("archive")) {
     return "800k is an offline-first peso budget PWA with Dexie + WebLLM (58/60 exact answers locally). Archive is a 17-camera hand-written WebGL2 film app with 0 cloud uploads.";
   }
+  if (lq.includes("tantiya") || lq.includes("typhoon")) {
+    return "Tantiya is a one-laptop damage triage prototype for post-typhoon response. It runs without outbound network requests and leaves every categorization for an officer to confirm.";
+  }
+  if (lq.includes("edgar") || lq.includes("filing")) {
+    return "EDGAR-Sentinel is a public, read-only SEC filing analyst built around hybrid retrieval, a restricted FastMCP interface, and explicit refusal paths. Its source is linked in the projects page.";
+  }
+  if (lq.includes("contact") || lq.includes("email") || lq.includes("hire")) {
+    return `For project or internship inquiries, email Sebastian at ${SITE_PROFILE.email}.`;
+  }
   if (lq.includes("stack")) {
     return "Core stack: TypeScript & Python — Next.js 16, React 19, Astro, Tailwind, FastAPI, Firestore, Prisma, PyTorch, WebGL2, Ollama, llama.cpp, WebLLM, and FastMCP.";
   }
-  return "Sebastian Lazarte (@szae444) builds local-first AI and web products: EskwelaGo, EDGAR-Sentinel, Foreman, Tantiya, 800k, Archive, RETICLE, and szae.dev.";
+  return "I only have saved answers for the portfolio projects, stack, and contact details. Try one of the suggested questions, or browse the projects page.";
 }
 
 export default function MonographShell({ children }: { children: React.ReactNode }) {
@@ -43,7 +52,7 @@ export default function MonographShell({ children }: { children: React.ReactNode
   const [askOpen, setAskOpen] = useState(false);
   const [askInput, setAskInput] = useState("");
   const [askThread, setAskThread] = useState<{ role: "bot" | "user"; text: string }[]>([
-    { role: "bot", text: "Ask anything about Sebastian Lazarte’s AI builds, GitHub repos, stack, or availability." },
+    { role: "bot", text: "Explore Sebastian's work. This guide answers from a short set of portfolio facts." },
   ]);
 
   const [typingOpen, setTypingOpen] = useState(false);
@@ -52,23 +61,9 @@ export default function MonographShell({ children }: { children: React.ReactNode
   const [timeLeft, setTimeLeft] = useState(30);
   const [startMs, setStartMs] = useState<number | null>(null);
 
-  const [chatOpen, setChatOpen] = useState(false);
-  const [chatName, setChatName] = useState("");
-  const [chatMsg, setChatMsg] = useState("");
-  const [chatList, setChatList] = useState<{ user: string; time: string; text: string }[]>([
-    { user: "szae444", time: "pinned", text: "Welcome! Drop a note, project idea, or say hi." },
-    { user: "clarence", time: "2h ago", text: "EskwelaGo directory is looking super clean!" },
-  ]);
-
-  const [tourOpen, setTourOpen] = useState(false);
-  const [tourCursor, setTourCursor] = useState<{ show: boolean; x: number; y: number; msg: string }>({
-    show: false,
-    x: -200,
-    y: -200,
-    msg: "",
-  });
 
   const playTick = useCallback(() => {
+    setMobileOpen(false);
     if (!soundOn) return;
     try {
       const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -115,19 +110,13 @@ export default function MonographShell({ children }: { children: React.ReactNode
     }
   }, []);
 
-  // Init saved theme, chat, and first-visit tour
+  // Restore the visitor's theme preference.
   useEffect(() => {
     try {
       const saved = (localStorage.getItem("szae-theme") as ThemeMode) || "dark";
       applyTheme(saved);
-      const savedChat = JSON.parse(localStorage.getItem("szae-chat") || "null");
-      if (Array.isArray(savedChat) && savedChat.length) setChatList(savedChat);
-      if (!sessionStorage.getItem("szae-tour-seen") && window.innerWidth > 960 && !isDeck) {
-        const t = setTimeout(() => setTourOpen(true), 600);
-        return () => clearTimeout(t);
-      }
     } catch {}
-  }, [applyTheme, isDeck]);
+  }, [applyTheme]);
 
   // Global keyboard shortcuts (Alt+K, Alt+J, Escape)
   useEffect(() => {
@@ -145,8 +134,6 @@ export default function MonographShell({ children }: { children: React.ReactNode
       } else if (e.key === "Escape") {
         setAskOpen(false);
         setTypingOpen(false);
-        setChatOpen(false);
-        setTourOpen(false);
         setMobileOpen(false);
       }
     };
@@ -154,17 +141,38 @@ export default function MonographShell({ children }: { children: React.ReactNode
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!askOpen && !typingOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const card = document.querySelector<HTMLElement>(".cmd-card");
+    const focusable = () => Array.from(card?.querySelectorAll<HTMLElement>('button, input, a[href], [tabindex]:not([tabindex="-1"])') ?? []);
+    const frame = requestAnimationFrame(() => (card?.querySelector<HTMLElement>("input") ?? focusable()[0])?.focus());
+    const trapTab = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const elements = focusable();
+      if (!elements.length) return;
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trapTab);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", trapTab);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [askOpen, typingOpen]);
+
   // Typing timer
   useEffect(() => {
     if (!typingOpen || !startMs || timeLeft <= 0) return;
     const id = setInterval(() => setTimeLeft((t) => Math.max(0, t - 1)), 1000);
     return () => clearInterval(id);
   }, [typingOpen, startMs, timeLeft]);
-
-  // Close mobile drawer on route change
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   // Pointer sheen delegation
   useEffect(() => {
@@ -184,26 +192,6 @@ export default function MonographShell({ children }: { children: React.ReactNode
     return clean === href;
   };
 
-  const runTour = async () => {
-    try { sessionStorage.setItem("szae-tour-seen", "1"); } catch {}
-    setTourOpen(false);
-    const stops = [
-      { sel: 'a[href="/projects/"]', msg: "13 shipped AI & web projects" },
-      { sel: 'a[href="/shop/"]', msg: "Guides & open-source kits" },
-      { sel: "#openChatBtn", msg: "Live community chat drawer" },
-      { sel: "#openAskBtn", msg: "Alt + K to ask anything" },
-      { sel: ".theme-switch", msg: "Circular dark / light reveal" },
-    ];
-    for (const s of stops) {
-      const el = document.querySelector(s.sel);
-      if (!el) continue;
-      const r = el.getBoundingClientRect();
-      setTourCursor({ show: true, x: r.left + r.width / 2, y: r.top + r.height / 2, msg: s.msg });
-      await new Promise((res) => setTimeout(res, 1200));
-    }
-    setTourCursor((c) => ({ ...c, show: false }));
-  };
-
   if (isDeck) {
     return (
       <>
@@ -217,19 +205,13 @@ export default function MonographShell({ children }: { children: React.ReactNode
   let okChars = 0;
   for (let i = 0; i < typed.length; i++) if (typed[i] === promptText[i]) okChars++;
   const acc = typed.length ? Math.round((okChars / typed.length) * 100) : 100;
-  const wpm = startMs ? Math.round((okChars / 5) / Math.max((Date.now() - startMs) / 60000, 0.02)) : 0;
+  const elapsedSeconds = 30 - timeLeft;
+  const wpm = startMs && elapsedSeconds > 0 ? Math.round((okChars / 5) / (elapsedSeconds / 60)) : 0;
 
   return (
     <>
       <div className="halftone-bg halftone mask-tr" aria-hidden="true" />
       <div className="halftone-bg-bl halftone halftone-dense mask-bl" aria-hidden="true" />
-
-      {tourCursor.show && (
-        <div className="tour-cursor" style={{ transform: `translate3d(${tourCursor.x}px, ${tourCursor.y}px, 0)` }} aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6.5 1.5L10 20 5 3z" /></svg>
-          <span className="tour-tooltip">{tourCursor.msg}</span>
-        </div>
-      )}
 
       {/* Mobile Top Bar (Exact bryllim.com minimal header: font-pixel brand + single clean hamburger) */}
       <header className="mobile-bar">
@@ -238,8 +220,9 @@ export default function MonographShell({ children }: { children: React.ReactNode
           type="button"
           className="mobile-menu-btn"
           onClick={() => { playTick(); setMobileOpen((v) => !v); }}
-          aria-label="Open menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="site-navigation"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -250,7 +233,7 @@ export default function MonographShell({ children }: { children: React.ReactNode
       {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />}
 
       <div className="site-shell">
-        <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Site navigation">
+        <aside id="site-navigation" className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Site navigation">
           <div>
             <div className="sidebar-header-row">
               <Link href="/" className="brand-name" onClick={playTick}>{SITE_PROFILE.name}</Link>
@@ -264,7 +247,7 @@ export default function MonographShell({ children }: { children: React.ReactNode
                 <Link href="/shop/" className={`nav-item ${isActive("/shop") ? "is-active" : ""}`} onClick={playTick}>
                   <span className="nav-arrow" aria-hidden="true">→</span>
                   <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
-                  <span>Shop</span>
+                  <span>Source shelf</span>
                 </Link>
                 <Link href="/blog/" className={`nav-item ${isActive("/blog") ? "is-active" : ""}`} onClick={playTick}>
                   <span className="nav-arrow" aria-hidden="true">→</span>
@@ -305,8 +288,8 @@ export default function MonographShell({ children }: { children: React.ReactNode
                   ["/projects/", "/projects", "Projects"],
                   ["/experience/", "/experience", "Experience"],
                   ["/stack/", "/stack", "Stack"],
-                  ["/certifications/", "/certifications", "Certifications"],
-                  ["/recommendations/", "/recommendations", "Recommendations"],
+                  ["/certifications/", "/certifications", "Milestones"],
+                  ["/recommendations/", "/recommendations", "Proof"],
                   ["/affiliations/", "/affiliations", "Affiliations"],
                 ].map(([href, match, label]) => (
                   <Link key={href} href={href} className={`nav-item ${isActive(match) ? "is-active" : ""}`} onClick={playTick}>
@@ -321,7 +304,7 @@ export default function MonographShell({ children }: { children: React.ReactNode
           <div className="sidebar-dock">
             <div className="dock-shortcuts">
               <button type="button" className="dock-btn" id="openAskBtn" onClick={() => { playTick(); setAskOpen(true); }}>
-                <span>Ask anything</span>
+                <span>Project guide</span>
                 <span className="kbd-group"><kbd>Alt</kbd><span className="kbd-plus">+</span><kbd>K</kbd></span>
               </button>
               <button type="button" className="dock-btn" onClick={() => { playTick(); setTyped(""); setStartMs(null); setTimeLeft(30); setTypingOpen(true); }}>
@@ -331,19 +314,8 @@ export default function MonographShell({ children }: { children: React.ReactNode
             </div>
 
             <div className="dock-presence-block">
-              <div className="avatar-stack" aria-hidden="true">
-                <span className="av-dot">SL</span>
-                <span className="av-dot">CL</span>
-                <span className="av-dot">MK</span>
-                <span className="av-more">+2</span>
-              </div>
-              <div className="dock-presence">
-                <span className="presence-text"><strong>5</strong> people viewing now</span>
-              </div>
-              <button type="button" className="chat-trigger" id="openChatBtn" onClick={() => { playTick(); setChatOpen(true); }}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                <span>community chat</span>
-              </button>
+              <span className="mono-meta">CURRENTLY BUILDING</span>
+              <Link href="/projects/" className="chat-trigger">Local AI · student tools ↗</Link>
             </div>
 
             <div className="dock-controls">
@@ -377,34 +349,26 @@ export default function MonographShell({ children }: { children: React.ReactNode
           </div>
         </aside>
 
-        <main className="main-shell" id="main" tabIndex={-1}>{children}</main>
+        <main className="main-shell" id="main" tabIndex={-1}>
+          <div className="system-status" aria-label="Site status">
+            <span><i className="system-status-dot" aria-hidden="true" /> Open to projects</span>
+            <span className="system-status-rule" aria-hidden="true" />
+            <span>Philippines · UTC+8</span>
+          </div>
+          {children}
+        </main>
       </div>
 
-      {/* First-Visit Tour Modal */}
-      {tourOpen && (
-        <div className="modal-backdrop">
-          <div className="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-            <div className="tour-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6.5 1.5L10 20 5 3z" /></svg>
-            </div>
-            <h2 id="tourTitle" className="tour-title">Want a quick tour?</h2>
-            <p className="tour-sub">My cursor will show you around the site.</p>
-            <button type="button" className="btn-solid-full" onClick={runTour}>yes, show me</button>
-            <button type="button" className="btn-text-muted" onClick={() => { try { sessionStorage.setItem("szae-tour-seen", "1"); } catch {} setTourOpen(false); }}>no thanks</button>
-          </div>
-        </div>
-      )}
-
-      {/* Ask Anything Modal */}
+      {/* Portfolio facts guide */}
       {askOpen && (
         <div className="modal-backdrop" onClick={(e) => { if (e.target === e.currentTarget) setAskOpen(false); }}>
           <div className="cmd-card" role="dialog" aria-modal="true" aria-labelledby="askTitle">
             <div className="cmd-header">
-              <h2 id="askTitle" className="mono-heading-sm">what do you want to ask?</h2>
+              <h2 id="askTitle" className="mono-heading-sm">project guide</h2>
               <button type="button" className="cmd-close" onClick={() => setAskOpen(false)}>ESC</button>
             </div>
             <div className="cmd-suggestions">
-              {["Tell me about EskwelaGo", "How does Foreman run CPU-only?", "What are 800k and Archive?", "What stack does Sebastian use?"].map((q) => (
+              {["Tell me about EskwelaGo", "How does Foreman run CPU-only?", "What is Tantiya?", "How can I contact Sebastian?"].map((q) => (
                 <button key={q} type="button" className="chip-btn" onClick={() => setAskThread((t) => [...t, { role: "user", text: q }, { role: "bot", text: answerQuestion(q) }])}>{q}</button>
               ))}
             </div>
@@ -420,7 +384,7 @@ export default function MonographShell({ children }: { children: React.ReactNode
               setAskThread((t) => [...t, { role: "user", text: q }, { role: "bot", text: answerQuestion(q) }]);
               setAskInput("");
             }}>
-              <input type="text" value={askInput} onChange={(e) => setAskInput(e.target.value)} placeholder="Ask about EskwelaGo, Foreman, Tantiya, 800k…" autoFocus />
+              <input type="text" value={askInput} onChange={(e) => setAskInput(e.target.value)} placeholder="Ask about a project or how to get in touch…" autoFocus />
               <button type="submit" className="btn-solid-sm">Ask</button>
             </form>
           </div>
@@ -464,43 +428,6 @@ export default function MonographShell({ children }: { children: React.ReactNode
         </div>
       )}
 
-      {/* Community Chat Drawer */}
-      {chatOpen && (
-        <div className="drawer-backdrop" onClick={(e) => { if (e.target === e.currentTarget) setChatOpen(false); }}>
-          <div className="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
-            <div className="cmd-header">
-              <div>
-                <h2 id="chatTitle" className="mono-heading-sm">community chat</h2>
-                <span className="mono-meta">Leave a note or say hi</span>
-              </div>
-              <button type="button" className="cmd-close" onClick={() => setChatOpen(false)}>ESC</button>
-            </div>
-            <div className="chat-messages">
-              {chatList.map((m, i) => (
-                <div key={i} className="chat-bubble">
-                  <div className="chat-bubble-meta"><span>@{m.user}</span><span>{m.time}</span></div>
-                  <div>{m.text}</div>
-                </div>
-              ))}
-            </div>
-            <form className="chat-form" onSubmit={(e) => {
-              e.preventDefault();
-              if (!chatMsg.trim()) return;
-              const next = [...chatList, { user: chatName.trim() || "guest", time: "just now", text: chatMsg.trim() }].slice(-30);
-              setChatList(next);
-              try { localStorage.setItem("szae-chat", JSON.stringify(next)); } catch {}
-              setChatMsg("");
-              playTick();
-            }}>
-              <input type="text" value={chatName} onChange={(e) => setChatName(e.target.value)} placeholder="Your handle (optional)" maxLength={24} />
-              <div className="cmd-form">
-                <input type="text" value={chatMsg} onChange={(e) => setChatMsg(e.target.value)} placeholder="Write a message…" required maxLength={240} />
-                <button type="submit" className="btn-solid-sm">Post</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </>
   );
 }

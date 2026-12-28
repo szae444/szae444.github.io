@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { SHOP_ITEMS } from "@/data/portfolio";
 
 export default function ShopPage() {
-  const [filter, setFilter] = useState<"all" | "guides" | "templates">("all");
+  const [filter, setFilter] = useState<"all" | "systems" | "experiments">("all");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
   if (activeSlug) {
@@ -41,14 +41,14 @@ export default function ShopPage() {
   const list = filter === "all" ? SHOP_ITEMS : SHOP_ITEMS.filter((s) => s.cat === filter);
   return (
     <div className="page-wrap">
-      <h1 className="page-h1">shop</h1>
-      <p className="page-lead">Open-source guides, design systems, and local AI starter kits I’ve built and shared.</p>
+      <h1 className="page-h1">open-source shelf</h1>
+      <p className="page-lead">A small collection of public codebases to read, study, and build from. These are project repositories, not packaged products.</p>
       <div className="filter-pills">
         {(
           [
             ["all", "All"],
-            ["guides", "Guides"],
-            ["templates", "Templates"],
+            ["systems", "AI systems"],
+            ["experiments", "Local experiments"],
           ] as const
         ).map(([k, lbl]) => (
           <button key={k} type="button" className={`pill-filter ${filter === k ? "is-active" : ""}`} onClick={() => setFilter(k)}>

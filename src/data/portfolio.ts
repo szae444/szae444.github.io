@@ -30,7 +30,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["NEXT.JS 16", "FIRESTORE", "BOB AI"],
     desc: "Every Philippine scholarship, entrance exam and school in one place — indexing 2,254 colleges & 14,749 senior highs across all 18 regions, with Lighthouse 100.",
     live: "https://eskwelago.vercel.app",
-    repo: "https://github.com/szae444/eskwelago",
     featured: ["17,003 Schools Indexed", "Lighthouse 100", "600+ Unit Tests"],
   },
   {
@@ -151,7 +150,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["NEXT.JS", "PRISMA", "SQLITE"],
     desc: "Storefront and back office for a home cookie shop with orders, inventory, batch planner, and optional local AI helper.",
     live: "https://szae444.github.io/cooklub-demo/",
-    repo: "https://github.com/szae444/cooklub",
   },
 ];
 
@@ -277,90 +275,67 @@ export const BLOG_POSTS = [
   },
 ];
 
+export const BLOG_POSTS_BY_DATE = [...BLOG_POSTS].sort(
+  (a, b) => Date.parse(`1 ${b.date}`) - Date.parse(`1 ${a.date}`),
+);
+
 export const SHOP_ITEMS = [
   {
-    slug: "szaes-design-playbook",
-    cat: "guides" as const,
-    badge: "Free",
-    type: "GUIDE",
-    title: "Szae’s Design System",
-    subtitle: "Anti-AI-slop rules for typography, OKLCH color, motion physics & layout craft.",
-    summary: "The complete studio-grade design engineering blueprint combining 9 top open-source design repositories into one repeatable workflow.",
+    slug: "edgar-sentinel",
+    cat: "systems" as const,
+    badge: "Public source",
+    type: "AI SYSTEM",
+    title: "EDGAR-Sentinel",
+    subtitle: "A public reference for grounded financial-document analysis.",
+    summary: "Explore the source for a read-only SEC filing analyst built around hybrid retrieval and deterministic refusal.",
     inside: [
-      "Project Dials: Calibrating variance, motion intensity, and density before writing a line of CSS.",
-      "Anti-Slop Law: Eliminating default indigo gradients, 3-card soup, and invented vanity metrics.",
-      "OKLCH & Typography: Tinted neutrals, optical tracking, tabular numerals, and non-cliché font pairings.",
-      "Interface Engineering: Spring physics, compositor-only motion, keyboard focus, and form ergonomics.",
+      "Hybrid retrieval combines lexical and semantic matches before an answer is formed.",
+      "A read-only FastMCP interface limits what the system can do to its source data.",
+      "Failure paths and refusal checks are part of the public implementation.",
     ],
-    cta: "Explore on GitHub",
-    href: "https://github.com/szae444",
+    cta: "View source on GitHub",
+    href: "https://github.com/szae444/edgar-sentinel",
   },
   {
-    slug: "local-ai-starter-kit",
-    cat: "templates" as const,
-    badge: "Open Source",
-    type: "TEMPLATE",
-    title: "Local-First AI Harness Blueprint",
-    subtitle: "Hybrid RAG + Read-Only FastMCP + deterministic refusal starter architecture.",
-    summary: "Battle-tested patterns extracted from EDGAR-Sentinel, Foreman, and Tantiya for building verifiable local & edge AI tools.",
+    slug: "foreman",
+    cat: "experiments" as const,
+    badge: "Public source",
+    type: "LOCAL AI BUILD",
+    title: "Foreman",
+    subtitle: "Visual inspection and cited diagnosis on an AMD Ryzen laptop.",
+    summary: "Explore the implementation of a CPU-only inspection workflow: PatchCore detects anomalies and Gemma 4 writes a manual-grounded diagnosis for review.",
     inside: [
-      "Hybrid Retrieval: Combining BM25+ lexical matching with dense embeddings and cross-encoder guards.",
-      "Sandboxed MCP: Read-only SQLite FastMCP server patterns with strict token budgets.",
-      "Edge & CPU-Only: Running vision + small language models on consumer Ryzen laptops and WebGPU.",
+      "PatchCore marks anomalous regions in the inspection image.",
+      "Press sensor data and a machine manual provide context for the diagnosis.",
+      "A supervisor reviews each generated explanation before acting on it.",
     ],
-    cta: "View EDGAR-Sentinel Repo",
-    href: "https://github.com/szae444/edgar-sentinel",
+    cta: "View source on GitHub",
+    href: "https://github.com/szae444/foreman-amd-hackathon",
   },
 ];
 
 export const GEAR_GROUPS = [
   {
-    cat: "WORKSTATION & AI RIG",
+    cat: "LOCAL COMPUTE & TESTING",
     items: [
-      { name: "AMD Ryzen Workstation", note: "CPU-only PatchCore + Gemma 4 local inference & daily dev.", svg: "laptop" as const },
-      { name: "NVIDIA GPU Acceleration", note: "Local model testing, Blender 5.3, and video rendering.", svg: "gpu" as const },
-      { name: "Mechanical Keyboard", note: "Tactile typing for long coding & writing sessions.", svg: "kbd" as const },
+      { name: "AMD Ryzen laptop", note: "Foreman's PatchCore and Gemma 4 evaluation ran CPU-only on this class of machine.", svg: "laptop" as const },
+      { name: "Offline test setup", note: "Tantiya is tested without outbound requests to check its field workflow.", svg: "offline" as const },
+      { name: "Phone browser", note: "A practical target for the 800k and Archive installable web apps.", svg: "phone" as const },
     ],
   },
   {
-    cat: "MOBILE & EDGE TESTING",
+    cat: "SOFTWARE WORKBENCH",
     items: [
-      { name: "iPhone Viewfinder Rig", note: "Testing RETICLE, Archive WebGL2 & 800k offline PWA.", svg: "phone" as const },
-      { name: "Offline Laptop Setup", note: "Air-gapped field testing for Tantiya disaster triage.", svg: "offline" as const },
-      { name: "HyperFrames + Blender", note: "Programmable HTML-to-video promos & motion craft.", svg: "film" as const },
+      { name: "Ollama and llama.cpp", note: "Local inference runtimes used across the portfolio's AI experiments.", svg: "gpu" as const },
+      { name: "WebGL2", note: "Archive's live film rendering runs in the browser.", svg: "film" as const },
+      { name: "GitHub Actions", note: "Build and deployment automation for public projects and this site.", svg: "kbd" as const },
     ],
   },
 ];
 
-export const CERTIFICATIONS = [
-  { code: "AMD", title: "AMD Developer Hackathon: ACT III", issuer: "AMD", rot: "-2.5deg", href: "https://github.com/szae444/foreman-amd-hackathon" },
-  { code: "AB", title: "AppBuildersPH Hackathon 2026 (Local AI)", issuer: "APPBUILDERSPH", rot: "2deg", href: "https://github.com/szae444/tantiya" },
-  { code: "eG", title: "eGovPH Hackathon 2026", issuer: "EGOVPH", rot: "-1.5deg", href: "https://github.com/szae444/eAgapay" },
-  { code: "NU", title: "BS Artificial Intelligence Engineering", issuer: "NATIONAL UNIVERSITY", rot: "2.5deg", href: "https://github.com/szae444" },
-];
-
-export const RECOMMENDATIONS = [
-  {
-    quote: "Sebastian leads the engineering behind EskwelaGo with rare clarity — turning a fragmented nationwide dataset of over 17,000 schools into a fast, free tool any Filipino student can actually use.",
-    initials: "CL",
-    name: "Clarence",
-    role: "Co-Builder · EskwelaGo",
-    date: "2026",
-  },
-  {
-    quote: "What sets Sebastian apart is how he refuses to settle for toy AI demos. From read-only FastMCP sandboxes to CPU-only Ryzen models, he builds software that holds up under real constraints.",
-    initials: "MK",
-    name: "Mykey",
-    role: "Teammate · EskwelaGo & Hackathons",
-    date: "2026",
-  },
-  {
-    quote: "Equal parts machine learning engineer and design technologist. His attention to typography, local-first performance, and editorial restraint makes every product he ships feel unmistakable.",
-    initials: "AD",
-    name: "Studio Collaborator",
-    role: "Editorial Web & Product Direction",
-    date: "2026",
-  },
+export const MILESTONES = [
+  { code: "AMD", title: "Foreman · AMD Developer Hackathon ACT III", kind: "Hackathon project", rot: "-2.5deg", href: "https://github.com/szae444/foreman-amd-hackathon" },
+  { code: "AB", title: "Tantiya · AppBuildersPH Local AI", kind: "Hackathon project", rot: "2deg", href: "https://github.com/szae444/tantiya" },
 ];
 
 export const AFFILIATIONS = [
@@ -394,8 +369,8 @@ export const RESOURCE_GROUPS = [
 export const CONSULTING_SERVICES = [
   { title: "Applied AI & RAG Systems", price: "Custom", desc: "Grounded hybrid retrieval, FastMCP sandboxes, and failure-aware multi-agent systems.", bullets: ["Hybrid BM25+ & reranking", "Deterministic refusal gates", "OWASP / ATLAS red-teaming"], mark: "RAG" },
   { title: "Local & Edge ML Builds", price: "Custom", desc: "CPU-only Ryzen inference, offline single-laptop triage, and WebGPU / WebLLM browser apps.", bullets: ["Zero cloud lock-in", "PatchCore / Gemma / Ollama", "Fast on-device UX"], mark: "CPU" },
-  { title: "Editorial Web Engineering", price: "Custom", desc: "Distinctive, anti-AI-slop websites and portfolios built with Astro, Next.js, and TypeScript.", bullets: ["Bespoke design systems", "Monochrome & editorial craft", "60fps motion & a11y"], mark: "WEB" },
-  { title: "Full-Stack MVP Sprint", price: "Custom", desc: "From rough idea to deployed Next.js / Prisma / Firebase production product in weeks.", bullets: ["End-to-end architecture", "Clean UI & admin tools", "Production deployment"], mark: "MVP" },
+  { title: "Editorial Web Engineering", price: "Custom", desc: "Distinctive websites and portfolios built with Astro, Next.js, and TypeScript.", bullets: ["Bespoke design systems", "Editorial layout and typography", "Responsive and keyboard-friendly UI"], mark: "WEB" },
+  { title: "Full-Stack Product Build", price: "Custom", desc: "From a rough idea to a working Next.js, Prisma, or Firebase product.", bullets: ["Architecture and implementation", "UI and admin tools", "Deployment support"], mark: "MVP" },
 ];
 
 export const KEYNOTE_SLIDES = [

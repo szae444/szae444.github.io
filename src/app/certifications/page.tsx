@@ -1,14 +1,14 @@
 import React from "react";
-import { CERTIFICATIONS } from "@/data/portfolio";
+import { MILESTONES } from "@/data/portfolio";
 
 export default function CertificationsPage() {
   return (
     <div className="page-wrap">
-      <h1 className="page-h1">certifications</h1>
-      <p className="page-lead">Hackathons, academic focus, and verifiable engineering credentials — hover to straighten.</p>
-      <h2 className="cat-label">HACKATHONS &amp; AI</h2>
+      <h1 className="page-h1">milestones</h1>
+      <p className="page-lead">Selected hackathon builds with public project repositories. These entries document participation and work, not issued certifications.</p>
+      <h2 className="cat-label">HACKATHON PROJECTS</h2>
       <div className="cert-deck">
-        {CERTIFICATIONS.map((c) => (
+        {MILESTONES.map((c) => (
           <a
             key={c.title}
             href={c.href}
@@ -19,8 +19,8 @@ export default function CertificationsPage() {
           >
             <div className="cert-icon">{c.code}</div>
             <h3 className="cert-title">{c.title}</h3>
-            <span className="cert-issuer">{c.issuer}</span>
-            <span className="cert-verify">‹ VERIFY ›</span>
+            <span className="cert-issuer">{c.kind}</span>
+            <span className="cert-verify">VIEW PROJECT ↗</span>
           </a>
         ))}
       </div>

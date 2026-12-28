@@ -1,12 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   SITE_PROFILE,
   PORTFOLIO_PROJECTS,
   EXPERIENCE_LIST,
-  BLOG_POSTS,
-  CERTIFICATIONS,
-  RECOMMENDATIONS,
+  BLOG_POSTS_BY_DATE,
+  MILESTONES,
   AFFILIATIONS,
 } from "@/data/portfolio";
 import { ProjectCard } from "@/components/monograph/ProjectCard";
@@ -15,7 +15,7 @@ import { GITHUB_TOTAL_CONTRIBUTIONS, GITHUB_CONTRIBUTION_DAYS } from "@/data/git
 function HeatmapGrid() {
   return (
     <div className="heatmap-scroll">
-      <div className="heatmap-real-grid" role="img" aria-label={`${GITHUB_TOTAL_CONTRIBUTIONS} GitHub contributions in the last year`}>
+      <div className="heatmap-real-grid" role="img" aria-label={`${GITHUB_TOTAL_CONTRIBUTIONS} GitHub contributions, snapshot from December 28, 2025 through December 27, 2026`}>
         {GITHUB_CONTRIBUTION_DAYS.map(([date, level]) => (
           <span
             key={date}
@@ -34,7 +34,7 @@ export default function HomePage() {
       {/* [1] Hero (Full B&W Archival Portrait + Geist Mono Title + Real Socials) */}
       <section className="home-hero">
         <div className="hero-photo-wrap">
-          <img src="/work/sebastian-hero.png" alt="Sebastian Lazarte" className="hero-photo-img" />
+          <Image src="/work/sebastian-hero.png" alt="Sebastian Lazarte" className="hero-photo-img" width={448} height={536} sizes="(max-width: 640px) 276px, 224px" priority />
         </div>
         <div>
           <h1 className="hero-name">{SITE_PROFILE.name}</h1>
@@ -101,23 +101,33 @@ export default function HomePage() {
       </section>
       <div className="halftone-divider halftone halftone-dense mask-fade-x" aria-hidden="true" />
 
-      {/* [4] Open Borderless Featured Playbook Row */}
+      {/* [4] Open-source feature */}
       <Link href="/shop/" className="promo-banner">
         <div className="mini-book" aria-hidden="true">
-          <span className="mini-book-title">Szae’s Design System</span>
-          <span className="mini-book-sub">Anti-AI-Slop</span>
+          <span className="mini-book-title">EDGAR<br />Sentinel</span>
+          <span className="mini-book-sub">Read-only AI</span>
         </div>
         <div>
           <div className="promo-new-row">
-            <span className="pill-new">NEW</span>
-            <span className="mono-meta" style={{ fontSize: 10, letterSpacing: "0.12em" }}>GUIDE</span>
+            <span className="pill-new">SOURCE</span>
+            <span className="mono-meta" style={{ fontSize: 10, letterSpacing: "0.12em" }}>OPEN-SOURCE SHELF</span>
           </div>
-          <h2 style={{ margin: "0 0 6px", fontSize: 15.5, fontWeight: 600 }}>Szae’s Design System</h2>
+          <h2 style={{ margin: "0 0 6px", fontSize: 15.5, fontWeight: 600 }}>EDGAR-Sentinel</h2>
           <p className="hero-bio" style={{ margin: "0 0 8px" }}>
-            Every rule I use to eliminate AI slop — combining OKLCH color systems, non-cliché typography, spring physics, and strict layout craft.
+            A public, read-only financial filing analyst built with hybrid retrieval, FastMCP, and clear refusal paths.
           </p>
-          <span className="mono-meta" style={{ fontSize: 11 }}>Free &amp; open source →</span>
+          <span className="mono-meta" style={{ fontSize: 11 }}>Explore the repository →</span>
         </div>
+      </Link>
+
+      <Link href="/projects/" className="systems-banner">
+        <span className="systems-copy">
+          <span className="systems-kicker"><i aria-hidden="true" /> FIELD NOTES / LOCAL AI</span>
+          <strong>Built where<br />the signal ends<span>.</span></strong>
+          <span className="systems-description">From typhoon response to factory inspection, the most useful models work when the network does not.</span>
+          <span className="systems-action">Explore local AI projects ↗</span>
+        </span>
+        <span className="systems-orbit" aria-hidden="true"><span className="systems-orbit-core">LOCAL<br />FIRST</span></span>
       </Link>
 
       {/* [5] 01 — blog */}
@@ -126,7 +136,7 @@ export default function HomePage() {
           <h2 className="section-num-h2">01 — blog</h2>
           <Link href="/blog/" className="section-more">all posts →</Link>
         </div>
-        {BLOG_POSTS.slice(0, 3).map((p) => (
+        {BLOG_POSTS_BY_DATE.slice(0, 3).map((p) => (
           <Link key={p.slug} href={`/blog/?post=${p.slug}`} className="home-blog-row">
             <div>
               <h3 className="home-blog-title">{p.title}</h3>
@@ -175,14 +185,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* [8] 04 — certifications */}
+      {/* [8] 04 — milestones */}
       <section className="home-section">
         <div className="home-section-head">
-          <h2 className="section-num-h2">04 — certifications</h2>
-          <Link href="/certifications/" className="section-more">all certifications →</Link>
+          <h2 className="section-num-h2">04 — milestones</h2>
+          <Link href="/certifications/" className="section-more">all milestones →</Link>
         </div>
         <div className="cert-deck" style={{ marginBottom: 0 }}>
-          {CERTIFICATIONS.map((c) => (
+          {MILESTONES.map((c) => (
             <a
               key={c.title}
               href={c.href}
@@ -193,37 +203,17 @@ export default function HomePage() {
             >
               <div className="cert-icon">{c.code}</div>
               <h3 className="cert-title">{c.title}</h3>
-              <span className="cert-issuer">{c.issuer}</span>
-              <span className="cert-verify">‹ VERIFY ›</span>
+              <span className="cert-issuer">{c.kind}</span>
+              <span className="cert-verify">VIEW PROJECT ↗</span>
             </a>
           ))}
         </div>
       </section>
 
-      {/* [9] 05 — recommendations */}
+      {/* [9] 05 — affiliations */}
       <section className="home-section">
         <div className="home-section-head">
-          <h2 className="section-num-h2">05 — recommendations</h2>
-          <Link href="/recommendations/" className="section-more">all recommendations →</Link>
-        </div>
-        <div className="bento-grid" style={{ marginBottom: 0 }}>
-          {RECOMMENDATIONS.slice(0, 2).map((r) => (
-            <article key={r.name} className="rec-card sheen-card" style={{ marginBottom: 0 }}>
-              <div className="rec-quote-mark">“</div>
-              <p className="rec-body">{r.quote}</p>
-              <div className="rec-author">
-                <span className="presence-avatar">{r.initials}</span>
-                <div><strong>{r.name}</strong><span>{r.role}</span></div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* [10] 06 — affiliations */}
-      <section className="home-section">
-        <div className="home-section-head">
-          <h2 className="section-num-h2">06 — affiliations</h2>
+          <h2 className="section-num-h2">05 — affiliations</h2>
           <Link href="/affiliations/" className="section-more">all affiliations →</Link>
         </div>
         <div className="home-aff-grid">
@@ -239,16 +229,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* [11] 07 — github */}
+      {/* [10] 06 — github */}
       <section className="home-section">
         <div className="home-section-head">
-          <h2 className="section-num-h2">07 — github</h2>
+          <h2 className="section-num-h2">06 — github</h2>
           <a href={SITE_PROFILE.github} target="_blank" rel="noopener noreferrer" className="section-more">@szae444 ↗</a>
         </div>
         <div className="heatmap-card sheen-card">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
             <span className="mono-meta tabular">
-              <strong style={{ color: "rgb(var(--ink))" }}>{GITHUB_TOTAL_CONTRIBUTIONS}</strong> contributions in the last year
+              <strong style={{ color: "rgb(var(--ink))" }}>{GITHUB_TOTAL_CONTRIBUTIONS}</strong> contributions · snapshot through 27 Dec 2026
             </span>
             <span className="mono-meta">DEC 2025 — DEC 2026</span>
           </div>
