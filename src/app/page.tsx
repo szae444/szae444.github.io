@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Instrument_Serif } from "next/font/google";
 import {
   SITE_PROFILE,
   PORTFOLIO_PROJECTS,
@@ -12,6 +13,14 @@ import { ProjectCard } from "@/components/monograph/ProjectCard";
 import { HeroProjectExplorer } from "@/components/monograph/HeroProjectExplorer";
 import SocialLinks from "@/components/minimal/SocialLinks";
 import { GITHUB_TOTAL_CONTRIBUTIONS, GITHUB_CONTRIBUTION_DAYS } from "@/data/githubActivity";
+
+const heroDisplay = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-hero-display",
+  display: "swap",
+});
 
 function HeatmapGrid() {
   return (
@@ -32,13 +41,17 @@ function HeatmapGrid() {
 export default function HomePage() {
   return (
     <div className="page-wrap" id="top">
-      <section className="home-hero">
-        <div className="hero-intro">
+      <section className={`home-hero ${heroDisplay.variable}`}>
+        <div className="hero-heading">
           <div className="hero-identity">
-            <Image src="/work/sebastian-hero.png" alt="" width={56} height={56} sizes="56px" className="hero-avatar" />
-            <div><h1>{SITE_PROFILE.name}</h1><span>AI/Software Engineer</span></div>
+            <h1>{SITE_PROFILE.name}</h1><span>AI/Software Engineer</span>
           </div>
           <p className="hero-statement">From model<br />to <em>product<span>.</span></em></p>
+        </div>
+        <figure className="hero-portrait">
+          <Image src="/work/sebastian-hero.png" alt="Sebastian Lazarte in profile beside arched windows" fill sizes="(max-width: 640px) 85vw, 370px" preload />
+        </figure>
+        <div className="hero-intro">
           <p className="hero-bio">
             I build AI systems and the software people use to put them to work. I lead engineering at EskwelaGo, helping Filipino students find schools and scholarships. I’ve also built AI that runs on a single laptop for factory fault diagnosis and offline storm damage assessment.
           </p>
