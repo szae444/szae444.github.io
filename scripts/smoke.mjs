@@ -27,6 +27,26 @@ try {
     assert.ok(overflow <= 1, `Home overflows by ${overflow}px at ${width}px`);
   }
 
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.locator(".systems-orbit").scrollIntoViewIfNeeded();
+  const orb = await page.locator(".systems-orbit").boundingBox();
+  assert.ok(orb, "Cursor orb has no bounds");
+  const orbCanvas = page.locator(".systems-orbit-canvas");
+  await page.mouse.move(orb.x, orb.y + orb.height / 2);
+  await page.waitForTimeout(450);
+  const leftGaze = await orbCanvas.evaluate((element) => element.toDataURL());
+  await page.mouse.move(orb.x + orb.width, orb.y + orb.height / 2);
+  await page.waitForTimeout(450);
+  const rightGaze = await orbCanvas.evaluate((element) => element.toDataURL());
+  assert.notEqual(leftGaze, rightGaze, "Cursor orb did not follow the pointer");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(100);
+  const stillGaze = await orbCanvas.evaluate((element) => element.toDataURL());
+  await page.mouse.move(orb.x, orb.y);
+  await page.waitForTimeout(100);
+  assert.equal(await orbCanvas.evaluate((element) => element.toDataURL()), stillGaze, "Reduced-motion orb moved");
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Open menu" }).click();
@@ -62,7 +82,7 @@ try {
   assert.ok(await page.locator(".shop-detail-hero").isVisible(), "Source item did not open");
 
   assert.deepEqual(errors, [], `Browser errors: ${errors.join("; ")}`);
-  process.stdout.write(`Passed: ${routes.length} routes, 4 viewports, 13 project images, page logos, mobile menu, filters, article, source detail.\n`);
+  process.stdout.write(`Passed: ${routes.length} routes, 4 viewports, cursor orb and reduced motion, 13 project images, page logos, mobile menu, filters, article, source detail.\n`);
 } finally {
   await browser.close();
 }

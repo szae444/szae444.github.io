@@ -342,7 +342,7 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 
 .hero-links a:hover { color: rgb(var(--ink)); }
 
 /* A technical interlude after the editorial opening. */
-.systems-banner { display: grid; grid-template-columns: 1fr 225px; gap: 16px; align-items: center; min-height: 278px; margin: 28px 0 42px; padding: 24px 26px; border: 1px solid rgb(var(--g200)); border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 78% 50%, rgb(var(--g100) / .65), transparent 45%), rgb(var(--g50)); transition: border-color 200ms var(--ease-out), transform 300ms var(--ease-out); }
+.systems-banner { display: grid; grid-template-columns: minmax(0, 1fr) 275px; gap: 16px; align-items: center; min-height: 340px; margin: 28px 0 42px; padding: 24px 26px; border: 1px solid rgb(var(--g200)); border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 78% 50%, rgb(var(--g100) / .65), transparent 45%), rgb(var(--g50)); transition: border-color 200ms var(--ease-out), transform 300ms var(--ease-out); }
 .systems-banner:hover { border-color: rgb(var(--g400)); transform: translateY(-2px); }
 .systems-copy { display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; }
 .systems-kicker, .systems-action { font-family: var(--font-geist-mono), monospace; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
@@ -352,11 +352,10 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 
 .systems-copy strong span { color: #eb5555; }
 .systems-description { max-width: 39ch; margin-top: 15px; color: rgb(var(--g500)); font-size: 12px; line-height: 1.6; }
 .systems-action { margin-top: 20px; color: rgb(var(--ink)); }
-.systems-orbit { position: relative; display: grid; place-items: center; width: 215px; aspect-ratio: 1; justify-self: center; border: 1px dashed rgb(var(--g300)); border-radius: 50%; }
-.systems-orbit::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background-image: radial-gradient(rgb(var(--ink) / .72) 1px, transparent 1.4px); background-size: 7px 7px; -webkit-mask-image: radial-gradient(circle, transparent 0 27%, #000 29% 69%, transparent 71%); mask-image: radial-gradient(circle, transparent 0 27%, #000 29% 69%, transparent 71%); animation: orbitTurn 24s linear infinite; }
-.systems-orbit::after { content: ""; position: absolute; top: 17px; left: 38px; width: 8px; height: 8px; border-radius: 50%; background: #eb5555; }
-.systems-orbit-core { font-family: var(--font-geist-mono), monospace; font-size: 11px; line-height: 1.25; text-align: center; letter-spacing: .13em; }
-@keyframes orbitTurn { to { transform: rotate(360deg); } }
+.systems-orbit { position: relative; display: block; width: 275px; aspect-ratio: 1; justify-self: center; flex: none; pointer-events: none; }
+.systems-orbit-fallback { position: absolute; inset: 10%; border-radius: 50%; background-image: radial-gradient(rgb(var(--ink) / .75) 1.4px, transparent 2px); background-size: 6px 6px; -webkit-mask-image: radial-gradient(circle, transparent 0 35%, #000 37% 89%, transparent 91%); mask-image: radial-gradient(circle, transparent 0 35%, #000 37% 89%, transparent 91%); }
+.systems-orbit[data-ready="true"] .systems-orbit-fallback { opacity: 0; }
+.systems-orbit-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
 .recognition-strip {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -843,11 +842,8 @@ html.dark .stack-logo-card img[src$="/ollama.svg"], html.dark .stack-logo-card i
 }
 
 @media (max-width: 640px) {
-  .systems-banner { grid-template-columns: 1fr 118px; min-height: 230px; padding: 20px; }
-  .systems-orbit { width: 118px; }
-  .systems-orbit::before { inset: 5px; background-size: 5px 5px; }
-  .systems-orbit::after { width: 5px; height: 5px; top: 8px; left: 23px; }
-  .systems-orbit-core { font-size: 8px; }
+  .systems-banner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 20px; }
+  .systems-orbit { width: min(270px, 100%); margin-top: 10px; }
   .systems-copy strong { font-size: 26px; }
   .systems-description { font-size: 11px; }
   .system-status { gap: 9px; font-size: 8px; }
@@ -901,8 +897,7 @@ html.dark .stack-logo-card img[src$="/ollama.svg"], html.dark .stack-logo-card i
   .rec-masonry { columns: 1; }
 }
 @media (max-width: 480px) {
-  .systems-banner { display: block; position: relative; min-height: 245px; }
-  .systems-orbit { position: absolute; right: -9px; bottom: 0; opacity: .3; }
+  .systems-banner { min-height: 0; }
   .systems-copy strong { max-width: 10ch; }
   .systems-description { position: relative; z-index: 1; max-width: 34ch; }
 }
@@ -910,6 +905,5 @@ html.dark .stack-logo-card img[src$="/ollama.svg"], html.dark .stack-logo-card i
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-wrap { animation: none; }
-  .systems-orbit::before { animation: none; }
   .project-card, .project-device, .stack-logo-card, .cert-card { transition: none; }
 }

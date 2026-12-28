@@ -9,6 +9,7 @@ import {
   AFFILIATIONS,
 } from "@/data/portfolio";
 import { ProjectCard } from "@/components/monograph/ProjectCard";
+import { CursorOrb } from "@/components/monograph/CursorOrb";
 import { GITHUB_TOTAL_CONTRIBUTIONS, GITHUB_CONTRIBUTION_DAYS } from "@/data/githubActivity";
 
 function HeatmapGrid() {
@@ -126,7 +127,7 @@ export default function HomePage() {
           <span className="systems-description">From typhoon response to factory inspection, the most useful models work when the network does not.</span>
           <span className="systems-action">Explore local AI projects ↗</span>
         </span>
-        <span className="systems-orbit" aria-hidden="true"><span className="systems-orbit-core">LOCAL<br />FIRST</span></span>
+        <CursorOrb />
       </Link>
 
       {/* [5] 01 — blog */}
