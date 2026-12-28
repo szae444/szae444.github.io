@@ -1,4 +1,4 @@
-import React from "react";
+import Image from "next/image";
 import { MILESTONES } from "@/data/portfolio";
 
 export default function CertificationsPage() {
@@ -15,9 +15,8 @@ export default function CertificationsPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="cert-card sheen-card"
-            style={{ "--rot": c.rot } as React.CSSProperties}
           >
-            <div className="cert-icon">{c.code}</div>
+            <div className="cert-logo"><Image src={c.logo} alt={`${c.code} logo`} width={130} height={55} /></div>
             <h3 className="cert-title">{c.title}</h3>
             <span className="cert-issuer">{c.kind}</span>
             <span className="cert-verify">VIEW PROJECT ↗</span>

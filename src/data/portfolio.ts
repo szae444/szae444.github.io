@@ -8,6 +8,8 @@ export interface PortfolioProject {
   live?: string;
   repo?: string;
   featured?: string[];
+  image?: string;
+  imageLabel?: string;
 }
 
 export const SITE_PROFILE = {
@@ -30,6 +32,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["NEXT.JS 16", "FIRESTORE", "BOB AI"],
     desc: "Every Philippine scholarship, entrance exam and school in one place — indexing 2,254 colleges & 14,749 senior highs across all 18 regions, with Lighthouse 100.",
     live: "https://eskwelago.vercel.app",
+    image: "/work/eskwelago-landing.jpg",
     featured: ["17,003 Schools Indexed", "Lighthouse 100", "600+ Unit Tests"],
   },
   {
@@ -40,6 +43,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["PYTHON", "FASTMCP", "SEC EDGAR"],
     desc: "Hybrid RAG, typed read-only FastMCP server & failure-aware multi-agent SEC EDGAR analyst across 17 years of US-GAAP XBRL filings.",
     live: "https://szae444.github.io/edgar-sentinel/",
+    image: "/work/edgar-landing.jpg",
+    imageLabel: "PRODUCT OPENING SCREEN",
     repo: "https://github.com/szae444/edgar-sentinel",
     featured: ["17-Yr US-GAAP XBRL", "SQLite mode=ro", "OWASP / MITRE ATLAS"],
   },
@@ -51,6 +56,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["PYTORCH", "PATCHCORE", "GEMMA 4"],
     desc: "PatchCore (AUROC 0.9956) finds the defect, Gemma 4 explains it, and the manual cites how to fix it — both models running CPU-only on an AMD Ryzen.",
     live: "https://szae444.github.io/foreman-amd-hackathon/",
+    image: "/work/foreman-landing.jpg",
+    imageLabel: "PRODUCT OPENING SCREEN",
     repo: "https://github.com/szae444/foreman-amd-hackathon",
     featured: ["12/12 Faults Diagnosed", "AMD Developer Hackathon ACT III"],
   },
@@ -62,6 +69,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["OLLAMA", "GEMMA3:4B", "SQLITE"],
     desc: "Offline AI damage triage for the days after a typhoon. 89% damaged-vs-not agreement at ~7s per photo, running entirely on one laptop.",
     repo: "https://github.com/szae444/tantiya",
+    image: "/work/tantiya.jpg",
+    imageLabel: "DESKTOP INTERFACE PREVIEW",
     featured: ["AppBuildersPH Local AI 2026", "Zero Cloud Requests"],
   },
   {
@@ -72,6 +81,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["NEXT.JS 16", "DEXIE", "WEBLLM"],
     desc: "Peso budget tracker that lives on your phone and works offline, paired with Otso Coach answering 58/60 Taglish & English money queries locally.",
     live: "https://app-800k.web.app",
+    image: "/work/800k-landing.jpg",
     featured: ["IndexedDB Local-First", "On-Device WebLLM"],
   },
   {
@@ -82,6 +92,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["REACT 19", "WEBGL2", "PWA"],
     desc: "Turns your phone into 17 film, digicam, and instant cameras with hand-written WebGL2 grain, halation, and light leaks — zero photos ever leave your device.",
     live: "https://archive-film-cam.web.app",
+    image: "/work/archive-landing.jpg",
     featured: ["17 Film Cameras", "0 Cloud Uploads"],
   },
   {
@@ -92,6 +103,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["TYPESCRIPT", "FASTVLM", "TENSORFLOW.JS"],
     desc: "HTTPS camera viewfinder with hand-gesture zoom (1×–3×), MobileNet object detection, Tesseract OCR, and WebGPU FastVLM.",
     live: "https://szae444.github.io/reticle/",
+    image: "/work/reticle-landing.jpg",
     repo: "https://github.com/szae444/reticle",
     featured: ["Zero-cloud camera inference"],
   },
@@ -103,6 +115,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["TYPESCRIPT", "LOCAL-FIRST"],
     desc: "Local-first monochrome fitness PWA for workouts, nutrition, hydration, and long-term progress tracking.",
     repo: "https://github.com/szae444/arete",
+    image: "/work/arete-landing.png",
+    imageLabel: "LOCAL LANDING PREVIEW",
   },
   {
     code: "D16",
@@ -112,6 +126,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["TYPESCRIPT", "3D PHYSICS", "CHIPTUNE"],
     desc: "16-bit Pixel Baseball web game with 3D ball physics, synthesized chiptune SFX, and full keyboard + mobile controls.",
     repo: "https://github.com/szae444/pixel-baseball",
+    image: "/work/diamond-landing.png",
+    imageLabel: "LOCAL TITLE SCREEN",
   },
   {
     code: "UNO",
@@ -121,6 +137,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["REACT", "FIREBASE", "META PIXEL"],
     desc: "Live storefront for a streetwear cap brand with live inventory admin, pinch-to-zoom viewer, WebP pipeline, and Meta Pixel tracking.",
     live: "https://unoheadwear.com",
+    image: "/work/uno-landing.jpg",
   },
   {
     code: "ADS",
@@ -130,6 +147,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["ASTRO", "GSAP", "EDITORIAL"],
     desc: "One-page editorial site for a Philippine creative agency featuring a 42-logo client marquee and pinned horizontal project gallery.",
     live: "https://attitudedesignstudio.org",
+    image: "/work/attitude-landing.jpg",
     repo: "https://github.com/szae444/attitude-design-studio",
   },
   {
@@ -140,6 +158,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["REACT", "VITE", "FIREBASE"],
     desc: "Upload notes in text, PDF, Word, CSV, or image format to generate grounded explanations, quizzes, and flashcards.",
     live: "https://studypal-6ad75.web.app",
+    image: "/work/studypal-landing.jpg",
     repo: "https://github.com/szae444/StudyPal",
   },
   {
@@ -150,6 +169,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["NEXT.JS", "PRISMA", "SQLITE"],
     desc: "Storefront and back office for a home cookie shop with orders, inventory, batch planner, and optional local AI helper.",
     live: "https://szae444.github.io/cooklub-demo/",
+    image: "/work/cooklub-landing.jpg",
   },
 ];
 
@@ -334,15 +354,15 @@ export const GEAR_GROUPS = [
 ];
 
 export const MILESTONES = [
-  { code: "AMD", title: "Foreman · AMD Developer Hackathon ACT III", kind: "Hackathon project", rot: "-2.5deg", href: "https://github.com/szae444/foreman-amd-hackathon" },
-  { code: "AB", title: "Tantiya · AppBuildersPH Local AI", kind: "Hackathon project", rot: "2deg", href: "https://github.com/szae444/tantiya" },
+  { code: "AMD", logo: "/brands/amd.svg", title: "Foreman · AMD Developer Hackathon ACT III", kind: "Hackathon project", href: "https://github.com/szae444/foreman-amd-hackathon" },
+  { code: "AB", logo: "/brands/appbuildersph.png", title: "Tantiya · AppBuildersPH Local AI", kind: "Hackathon project", href: "https://github.com/szae444/tantiya" },
 ];
 
 export const AFFILIATIONS = [
-  { code: "EG", role: "HEAD ENGINEER", name: "EskwelaGo", desc: "Student-built, 100% free nationwide scholarship and college entrance directory for Filipino students.", link: "https://eskwelago.vercel.app", watermark: "EG" },
-  { code: "SZ", role: "FOUNDER", name: "szae.dev", desc: "Independent one-person web studio crafting client storefronts, agency sites, and bespoke interactive software.", link: "https://szae444.github.io", watermark: "SZAE" },
-  { code: "NU", role: "BS AI ENG", name: "National University, Philippines", desc: "Studying Artificial Intelligence Engineering while shipping open-source tools and student reviewers.", link: "https://github.com/szae444", watermark: "NU" },
-  { code: "AB", role: "BUILDER", name: "AppBuildersPH Community", desc: "Filipino developer & indie builder community shipping local-first AI apps and civic tools.", link: "https://github.com/szae444/tantiya", watermark: "ABPH" },
+  { code: "EG", logo: "/brands/eskwelago.webp", role: "HEAD ENGINEER", name: "EskwelaGo", desc: "Student-built, 100% free nationwide scholarship and college entrance directory for Filipino students.", link: "https://eskwelago.vercel.app", watermark: "EG" },
+  { code: "SZ", logo: "/brands/szae.svg", role: "FOUNDER", name: "szae.dev", desc: "Independent one-person web studio crafting client storefronts, agency sites, and bespoke interactive software.", link: "https://szae444.github.io", watermark: "SZAE" },
+  { code: "NU", logo: "/brands/national-university.svg", role: "BS AI ENG", name: "National University, Philippines", desc: "Studying Artificial Intelligence Engineering while shipping open-source tools and student reviewers.", link: "https://github.com/szae444", watermark: "NU" },
+  { code: "AB", logo: "/brands/appbuildersph.png", role: "BUILDER", name: "AppBuildersPH Community", desc: "Filipino developer & indie builder community shipping local-first AI apps and civic tools.", link: "https://github.com/szae444/tantiya", watermark: "ABPH" },
 ];
 
 export const RESOURCE_GROUPS = [

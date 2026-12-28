@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { AFFILIATIONS } from "@/data/portfolio";
 
 export default function AffiliationsPage() {
@@ -9,7 +10,7 @@ export default function AffiliationsPage() {
       <div className="aff-stack">
         {AFFILIATIONS.map((a) => (
           <article key={a.name} className="aff-card sheen-card">
-            <div className="tl-monogram">{a.code}</div>
+            <div className="aff-logo"><Image src={a.logo} alt={`${a.name} logo`} width={100} height={54} /></div>
             <div>
               <span className="badge-subtle" style={{ marginBottom: 8 }}>{a.role}</span>
               <h2 style={{ margin: "0 0 6px", fontSize: 16, fontWeight: 600 }}>{a.name}</h2>

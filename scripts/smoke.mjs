@@ -20,7 +20,7 @@ try {
     assert.ok(await page.locator("h1").count(), `${route} has no h1`);
   }
 
-  for (const width of [390, 768, 1440]) {
+  for (const width of [390, 440, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(base, { waitUntil: "networkidle" });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -37,6 +37,22 @@ try {
   await page.getByRole("button", { name: "AI / ML" }).click();
   assert.ok(await page.locator(".project-card").count() > 0, "Project filter returned no cards");
 
+  await page.setViewportSize({ width: 440, height: 956 });
+  await page.goto(`${base}/projects/`, { waitUntil: "networkidle" });
+  const projectImages = page.locator(".project-card .project-device-image");
+  assert.equal(await projectImages.count(), 13, "Every project should have a visual");
+  for (const image of await projectImages.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((element) => element.decode());
+  }
+  const projectOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  assert.ok(projectOverflow <= 1, `Projects overflow by ${projectOverflow}px at 440px`);
+
+  for (const route of ["stack", "certifications", "affiliations", "collabs"]) {
+    await page.goto(`${base}/${route}/`, { waitUntil: "networkidle" });
+    assert.ok(await page.locator("img").count() > 0, `${route} has no logos`);
+  }
+
   await page.goto(`${base}/blog/`, { waitUntil: "networkidle" });
   await page.locator(".blog-row").first().click();
   assert.ok(await page.locator(".article-title").isVisible(), "Blog article did not open");
@@ -46,7 +62,7 @@ try {
   assert.ok(await page.locator(".shop-detail-hero").isVisible(), "Source item did not open");
 
   assert.deepEqual(errors, [], `Browser errors: ${errors.join("; ")}`);
-  process.stdout.write(`Passed: ${routes.length} routes, 3 viewports, mobile menu, filters, article, source detail.\n`);
+  process.stdout.write(`Passed: ${routes.length} routes, 4 viewports, 13 project images, page logos, mobile menu, filters, article, source detail.\n`);
 } finally {
   await browser.close();
 }

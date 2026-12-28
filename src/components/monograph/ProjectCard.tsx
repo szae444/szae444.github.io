@@ -1,9 +1,22 @@
 import React from "react";
+import Image from "next/image";
 import { PortfolioProject } from "@/data/portfolio";
 
 export function ProjectCard({ p }: { p: PortfolioProject }) {
+  const isLandscape = p.imageLabel === "DESKTOP INTERFACE PREVIEW";
   return (
     <article className="project-card sheen-card">
+      <div className={`project-visual ${isLandscape ? "project-visual--landscape" : ""}`}>
+        {p.image ? (
+          <div className={`project-device ${isLandscape ? "project-device--preview" : ""}`}>
+            <div className="project-device-island" aria-hidden="true" />
+            <Image src={p.image} alt={`${p.name} ${p.imageLabel?.toLowerCase() ?? "mobile landing page"}`} fill sizes="(max-width: 700px) 210px, 180px" className="project-device-image" />
+          </div>
+        ) : (
+          <div className="project-visual-placeholder" aria-hidden="true"><span>{p.code}</span></div>
+        )}
+        <span className="project-visual-label">{p.imageLabel ?? (p.image ? "MOBILE LANDING · 440 × 956" : "PROJECT PREVIEW")}</span>
+      </div>
       <div className="project-card-main">
         <div className="project-icon" aria-hidden="true">{p.code}</div>
         <div className="project-body">

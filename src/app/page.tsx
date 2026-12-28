@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -199,9 +198,8 @@ export default function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="cert-card sheen-card"
-              style={{ "--rot": c.rot } as React.CSSProperties}
             >
-              <div className="cert-icon">{c.code}</div>
+              <div className="cert-logo"><Image src={c.logo} alt={`${c.code} logo`} width={130} height={55} /></div>
               <h3 className="cert-title">{c.title}</h3>
               <span className="cert-issuer">{c.kind}</span>
               <span className="cert-verify">VIEW PROJECT ↗</span>
@@ -219,7 +217,7 @@ export default function HomePage() {
         <div className="home-aff-grid">
           {AFFILIATIONS.slice(0, 3).map((a) => (
             <a key={a.name} href={a.link} target="_blank" rel="noopener noreferrer" className="home-aff-card sheen-card">
-              <span className="tl-monogram" style={{ width: 34, height: 34, fontSize: 11 }}>{a.code}</span>
+              <span className="home-aff-logo"><Image src={a.logo} alt="" width={66} height={38} /></span>
               <div>
                 <strong style={{ display: "block", fontSize: 13 }}>{a.name}</strong>
                 <span className="mono-meta" style={{ fontSize: 10 }}>{a.role}</span>

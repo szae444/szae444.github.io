@@ -30,3 +30,11 @@ The homepage uses a dark monograph layout with featured project content, a statu
 ## Content rules
 
 Project claims should point to public work when available. Private repositories are described without dead source links. The site does not present invented testimonials, certificates, partnerships, viewer counts, or chat presence. The project guide is a fixed portfolio FAQ. The GitHub heatmap is a dated snapshot, not live activity.
+
+## Project and logo imagery, December 28
+
+Project cards use screenshots captured at a 440 × 956 CSS viewport and 3× device scale, matching the iPhone 18 Pro Max reference size. The live websites were captured at their public opening routes. Arete and Diamond 16 were captured from clean local builds of their public repositories. EDGAR-Sentinel and Foreman open directly into product interfaces, so their images are labeled as opening screens. Tantiya has no deployed landing page; its existing interface image is explicitly labeled as a preview. All project cards have a visual, with no invented landing screens.
+
+Stack logos are stored locally in `public/brands/` from Devicon and Simple Icons where those tools have recognizable marks. Methods without a brand use short letter marks. EskwelaGo, Uno Headwear, Attitude Design Studio, and AppBuildersPH marks came from their public project sites; the National University wordmark came from Wikimedia Commons. The szae.dev mark is an original site monogram. The collabs page uses only EskwelaGo, Uno Headwear, and Attitude Design Studio, paired with a dotted map generated from public world geography.
+
+The project gallery keeps the screenshots inside a restrained phone frame and the descriptions outside it. The collabs page follows the latest reference screenshot's logo grid and map structure while using Sebastian's own collaborators and Philippines context. Reviewed at 440 and 1440 CSS pixels; the browser smoke script checks 13 project images, 14 routes, four viewport widths, and the existing navigation interactions.
