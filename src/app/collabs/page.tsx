@@ -8,14 +8,14 @@ export default function CollabsPage() {
       <p className="page-lead">I collaborate on student tools, client websites, and local AI experiments. A few projects with shared work are below.</p>
       <div className="logo-strip">
         {[
-          { name: "EskwelaGo", logo: "/brands/eskwelago.webp", type: "CIVIC EDTECH" },
-          { name: "Uno Headwear", logo: "/brands/uno.webp", type: "STOREFRONT" },
-          { name: "Attitude Design Studio", logo: "/brands/attitude.svg", type: "CREATIVE STUDIO" },
+          { name: "EskwelaGo", logo: "/brands/eskwelago.webp", type: "Civic EdTech", href: "https://eskwelago.vercel.app" },
+          { name: "Uno Headwear", logo: "/brands/uno.webp", type: "Storefront", href: "https://unoheadwear.com" },
+          { name: "Attitude Design Studio", logo: "/brands/attitude.svg", type: "Creative studio", href: "https://attitudedesignstudio.org" },
         ].map((b) => (
-          <div key={b.name} className="logo-cell">
-            <div className="collab-logo"><Image src={b.logo} alt={`${b.name} logo`} width={140} height={66} /></div>
-            <strong>{b.name}</strong><span>{b.type}</span>
-          </div>
+          <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" className="logo-cell">
+            <div className="collab-logo"><Image src={b.logo} alt="" width={140} height={66} /></div>
+            <strong>{b.name} <span aria-hidden="true">↗</span></strong><span>{b.type}</span>
+          </a>
         ))}
       </div>
       <div className="world-map-card sheen-card">

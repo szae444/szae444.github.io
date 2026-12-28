@@ -39,6 +39,27 @@ function answerQuestion(q: string): string {
   return "I only have saved answers for the portfolio projects, stack, and contact details. Try one of the suggested questions, or browse the projects page.";
 }
 
+const NAV_GROUPS = [
+  ["Work", [
+    ["/projects", "Projects"],
+    ["/experience", "Experience"],
+    ["/recommendations", "Proof of work"],
+    ["/certifications", "Milestones"],
+  ]],
+  ["Writing & tools", [
+    ["/blog", "Blog"],
+    ["/stack", "Stack"],
+    ["/shop", "Source shelf"],
+    ["/resources", "Resources"],
+    ["/gear", "Gear"],
+  ]],
+  ["Connect", [
+    ["/collabs", "Collabs"],
+    ["/consulting", "Consulting"],
+    ["/affiliations", "Affiliations"],
+  ]],
+] as const;
+
 export default function MonographShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const isDeck = pathname.startsWith("/presentation");
@@ -242,62 +263,17 @@ export default function MonographShell({ children }: { children: React.ReactNode
               </button>
             </div>
 
-            <nav className="nav-groups">
-              <div className="nav-group">
-                <Link href="/shop/" className={`nav-item ${isActive("/shop") ? "is-active" : ""}`} onClick={playTick}>
-                  <span className="nav-arrow" aria-hidden="true">→</span>
-                  <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
-                  <span>Source shelf</span>
-                </Link>
-                <Link href="/blog/" className={`nav-item ${isActive("/blog") ? "is-active" : ""}`} onClick={playTick}>
-                  <span className="nav-arrow" aria-hidden="true">→</span>
-                  <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
-                  <span>Blog</span>
-                </Link>
-                <Link href="/gear/" className={`nav-item ${isActive("/gear") ? "is-active" : ""}`} onClick={playTick}>
-                  <span className="nav-arrow" aria-hidden="true">→</span>
-                  <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
-                  <span>Gear</span>
-                </Link>
-                <Link href="/resources/" className={`nav-item ${isActive("/resources") ? "is-active" : ""}`} onClick={playTick}>
-                  <span className="nav-arrow" aria-hidden="true">→</span>
-                  <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-                  <span>Resources</span>
-                </Link>
-              </div>
-
-              <div className="nav-divider" aria-hidden="true" />
-
-              <div className="nav-group">
-                <Link href="/collabs/" className={`nav-item ${isActive("/collabs") ? "is-active" : ""}`} onClick={playTick}>
-                  <span className="nav-arrow" aria-hidden="true">→</span>
-                  <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                  <span>Collabs</span>
-                </Link>
-                <Link href="/consulting/" className={`nav-item ${isActive("/consulting") ? "is-active" : ""}`} onClick={playTick}>
-                  <span className="nav-arrow" aria-hidden="true">→</span>
-                  <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
-                  <span>Consulting</span>
-                </Link>
-              </div>
-
-              <div className="nav-divider" aria-hidden="true" />
-
-              <div className="nav-group">
-                {[
-                  ["/projects/", "/projects", "Projects"],
-                  ["/experience/", "/experience", "Experience"],
-                  ["/stack/", "/stack", "Stack"],
-                  ["/certifications/", "/certifications", "Milestones"],
-                  ["/recommendations/", "/recommendations", "Proof"],
-                  ["/affiliations/", "/affiliations", "Affiliations"],
-                ].map(([href, match, label]) => (
-                  <Link key={href} href={href} className={`nav-item ${isActive(match) ? "is-active" : ""}`} onClick={playTick}>
-                    <span className="nav-arrow" aria-hidden="true">→</span>
-                    <span>{label}</span>
-                  </Link>
-                ))}
-              </div>
+            <nav className="nav-groups" aria-label="Portfolio">
+              {NAV_GROUPS.map(([group, links]) => (
+                <div className="nav-group" key={group}>
+                  <span className="nav-label">{group}</span>
+                  {links.map(([href, label]) => (
+                    <Link key={href} href={href + "/"} className="nav-item" aria-current={isActive(href) ? "page" : undefined} onClick={playTick}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              ))}
             </nav>
           </div>
 
@@ -356,6 +332,10 @@ export default function MonographShell({ children }: { children: React.ReactNode
             <span>Philippines · UTC+8</span>
           </div>
           {children}
+          <footer className="site-footer">
+            <Link href="/">{SITE_PROFILE.name}</Link>
+            <a href={`mailto:${SITE_PROFILE.email}`}>Email me</a>
+          </footer>
         </main>
       </div>
 

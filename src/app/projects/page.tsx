@@ -23,7 +23,7 @@ export default function ProjectsPage() {
             ["play", "PWAs & Games"],
           ] as const
         ).map(([k, lbl]) => (
-          <button key={k} type="button" className={`pill-filter ${filter === k ? "is-active" : ""}`} onClick={() => setFilter(k)}>
+          <button key={k} type="button" className={`pill-filter ${filter === k ? "is-active" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>
             {lbl}
           </button>
         ))}
