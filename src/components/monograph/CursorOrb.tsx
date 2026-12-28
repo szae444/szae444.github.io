@@ -15,7 +15,13 @@ for (let y = -158; y <= 158; y += 7.7) {
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-export function CursorOrb() {
+const ORB_PALETTES = {
+  coral: { dark: "255,143,116", light: "167,56,37", bearing: -2.3 },
+  mint: { dark: "134,225,179", light: "20,113,77", bearing: -0.7 },
+  blue: { dark: "153,180,255", light: "52,79,166", bearing: 1.25 },
+};
+
+export function CursorOrb({ tone }: { tone: keyof typeof ORB_PALETTES }) {
   const rootRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -48,6 +54,8 @@ export function CursorOrb() {
       const dark = document.documentElement.classList.contains("dark");
       const ink = dark ? "244,244,245" : "24,24,27";
       const muted = dark ? "135,135,146" : "100,100,110";
+      const palette = ORB_PALETTES[tone];
+      const accent = dark ? palette.dark : palette.light;
       context.clearRect(0, 0, SIZE, SIZE);
 
       // The radial calibration ticks stay fixed while the dotted field turns its gaze.
@@ -73,7 +81,9 @@ export function CursorOrb() {
         const parallax = (1 - dot.radius / 159) * 21 + 8;
         const px = CENTER + dot.x + state.x * parallax;
         const py = CENTER + dot.y + state.y * parallax;
-        context.fillStyle = `rgba(${ink},${alpha.toFixed(3)})`;
+        const angle = Math.atan2(ny, nx);
+        const highlight = Math.cos(angle - palette.bearing - state.x * 0.28);
+        context.fillStyle = `rgba(${highlight > 0.76 ? accent : ink},${alpha.toFixed(3)})`;
         context.beginPath();
         context.arc(px, py, 1.15 + alpha * 0.9, 0, Math.PI * 2);
         context.fill();
@@ -89,7 +99,7 @@ export function CursorOrb() {
         }
       }
 
-      context.fillStyle = "#ef6154";
+      context.fillStyle = `rgb(${accent})`;
       context.beginPath();
       context.arc(CENTER + 22 + state.x * 8, CENTER - 147 + state.y * 8, 2.5, 0, Math.PI * 2);
       context.fill();
@@ -168,7 +178,7 @@ export function CursorOrb() {
       motion.removeEventListener("change", onMotionChange);
       hover.removeEventListener("change", reset);
     };
-  }, []);
+  }, [tone]);
 
   return (
     <span ref={rootRef} className="systems-orbit" aria-hidden="true">

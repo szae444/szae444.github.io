@@ -9,7 +9,7 @@ import {
   AFFILIATIONS,
 } from "@/data/portfolio";
 import { ProjectCard } from "@/components/monograph/ProjectCard";
-import { CursorOrb } from "@/components/monograph/CursorOrb";
+import { HeroProjectExplorer } from "@/components/monograph/HeroProjectExplorer";
 import SocialLinks from "@/components/minimal/SocialLinks";
 import { GITHUB_TOTAL_CONTRIBUTIONS, GITHUB_CONTRIBUTION_DAYS } from "@/data/githubActivity";
 
@@ -36,19 +36,20 @@ export default function HomePage() {
         <div className="hero-intro">
           <div className="hero-identity">
             <Image src="/work/sebastian-hero.png" alt="" width={56} height={56} sizes="56px" className="hero-avatar" />
-            <div><h1>{SITE_PROFILE.name}</h1><span>AI &amp; software engineer</span></div>
+            <div><h1>{SITE_PROFILE.name}</h1><span>AI/Software Engineer</span></div>
           </div>
-          <p className="hero-statement">Built where the signal ends<span>.</span></p>
+          <p className="hero-statement">From model<br />to <em>product<span>.</span></em></p>
           <p className="hero-bio">
-            I build tools for students, factory teams, and people working offline. I study AI engineering at National University and lead engineering at EskwelaGo.
+            I build AI systems and the software people use to put them to work. I lead engineering at EskwelaGo, helping Filipino students find schools and scholarships. I’ve also built AI that runs on a single laptop for factory fault diagnosis and offline storm damage assessment.
           </p>
+          <p className="hero-study">Studying AI Engineering at National University, Philippines.</p>
           <div className="hero-actions">
             <a href="#selected-work" className="hero-primary">Explore my work <span aria-hidden="true">↘</span></a>
             <a href={`mailto:${SITE_PROFILE.email}`}>Get in touch <span aria-hidden="true">↗</span></a>
           </div>
           <div className="hero-secondary"><SocialLinks /><Link href="/presentation/">Keynote ↗</Link></div>
         </div>
-        <CursorOrb />
+        <HeroProjectExplorer />
       </section>
 
       <section className="stats-strip" aria-label="Highlights">

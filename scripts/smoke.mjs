@@ -47,6 +47,13 @@ try {
   await page.waitForTimeout(100);
   assert.equal(await orbCanvas.evaluate((element) => element.toDataURL()), stillGaze, "Reduced-motion orb moved");
 
+  const edgeMode = page.getByRole("button", { name: "Edge AI", exact: true });
+  await edgeMode.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await edgeMode.getAttribute("aria-pressed"), "true", "Keyboard did not select Edge AI");
+  assert.match(await page.getByRole("link", { name: "Open Foreman in a new tab" }).getAttribute("href"), /foreman/);
+  await page.waitForFunction((previous) => document.querySelector(".systems-orbit-canvas")?.toDataURL() !== previous, stillGaze);
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Open menu" }).click();
