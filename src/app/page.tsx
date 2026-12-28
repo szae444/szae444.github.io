@@ -42,16 +42,17 @@ export default function HomePage() {
   return (
     <div className="page-wrap" id="top">
       <section className={`home-hero ${heroDisplay.variable}`}>
-        <div className="hero-heading">
+        <div className="hero-intro">
           <div className="hero-identity">
-            <h1>{SITE_PROFILE.name}</h1><span>AI/Software Engineer</span>
+            <div className="hero-portrait">
+              <Image src="/work/sebastian-hero.png" alt="Sebastian Lazarte in profile beside arched windows" fill sizes="(max-width: 640px) 86px, 112px" preload />
+            </div>
+            <div>
+              <h1>{SITE_PROFILE.name}</h1>
+              <span>AI/Software Engineer</span>
+            </div>
           </div>
           <p className="hero-statement">From model<br />to <em>product<span>.</span></em></p>
-        </div>
-        <figure className="hero-portrait">
-          <Image src="/work/sebastian-hero.png" alt="Sebastian Lazarte in profile beside arched windows" fill sizes="(max-width: 640px) 85vw, 370px" preload />
-        </figure>
-        <div className="hero-intro">
           <p className="hero-bio">
             I build AI systems and the software people use to put them to work. I lead engineering at EskwelaGo, helping Filipino students find schools and scholarships. I’ve also built AI that runs on a single laptop for factory fault diagnosis and offline storm damage assessment.
           </p>
